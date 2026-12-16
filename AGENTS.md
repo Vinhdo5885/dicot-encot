@@ -8,5 +8,5 @@ Quy tắc:
 - Mỗi lần sửa code addon phải nâng phiên bản trong manifest và mọi nhãn liên quan, cập nhật `dicot-encot/CHANGELOG.md`, chạy lại 3 bộ test.
 - Không thêm quyền Chrome, đường gọi mạng, dependency hay analytics nếu chủ sở hữu chưa duyệt. Quyền hiện tại chỉ `contextMenus` và `storage`.
 - Không đưa secret, token, dữ liệu thật hay đường dẫn máy cá nhân vào kho. JWT trong test phải là JWT giả.
-- Kho chỉ chứa file chữ; icon tạo lại bằng `node scripts/tao-icon-png.js`. LICENSE giữ mọi quyền, kho công khai không phải mã nguồn mở.
+- Icon PNG thật có sẵn trong `dicot-encot/icons/`; clone xong Load unpacked thư mục `dicot-encot` ngay. LICENSE giữ mọi quyền, kho công khai không phải mã nguồn mở.
 - Phản biện ghi trên nhánh `review/phan-bien`, đúng thư mục của bên mình trong `docs/reviews/`; đọc `docs/reviews/YEU-CAU-PHAN-BIEN.md` trên nhánh đó trước. Không sửa code trong vòng phản biện và không merge nếu chủ sở hữu chưa giao.

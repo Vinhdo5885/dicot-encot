@@ -14,29 +14,24 @@ Addon không phá mật khẩu, không giải ngược hash, không đọc QR v�
 ## Cấu trúc
 
 ```text
-dicot-encot/          mã nguồn addon 1.0.3 (kèm tests/, CHANGELOG.md, LICENSE)
-assets/               icon dạng chữ (Base64 + SHA-256)
-scripts/              lệnh tạo lại icon PNG
+dicot-encot/          mã nguồn addon 1.0.3 (kèm icons/ PNG thật, tests/, CHANGELOG.md, LICENSE)
 docs/                 báo cáo sửa 1.0.3 và kiểm toán QA của bản 1.0.2
 AGENTS.md             trạng thái và quy tắc cho AI/người phản biện
 ```
 
-Kho này chỉ chứa file chữ, nên **không có PNG trực tiếp**. ZIP phát hành mới có PNG thật.
-
 ## Cài từ bản clone
 
-1. Clone kho này.
-2. Ở thư mục gốc kho, chạy `node scripts/tao-icon-png.js` để tạo 4 icon PNG vào `dicot-encot/icons/` (lệnh tự kiểm tra SHA-256).
-3. Mở `chrome://extensions`, bật **Developer mode**, bấm **Load unpacked**, chọn thư mục `dicot-encot`.
-4. Ghim biểu tượng Dicot & Encot. Nếu đã cài bản cũ thì gỡ bản cũ trước.
+1. Clone kho này. Icon PNG thật đã có sẵn trong `dicot-encot/icons/`, không cần tạo thêm.
+2. Mở `chrome://extensions`, bật **Developer mode**, bấm **Load unpacked**, chọn thư mục `dicot-encot`.
+3. Ghim biểu tượng Dicot & Encot. Nếu đã cài bản cũ thì gỡ bản cũ trước.
 
 ## Cài từ ZIP
 
-Giải nén ZIP phát hành (đã có PNG thật, không cần chạy lệnh tạo icon), rồi Load unpacked thư mục `dicot-encot` như trên. Chi tiết trong `dicot-encot/HUONG-DAN.txt`.
+Giải nén ZIP phát hành, rồi Load unpacked thư mục `dicot-encot` như trên. Chi tiết trong `dicot-encot/HUONG-DAN.txt`.
 
 ## Chạy test
 
-Cần Node.js, không cần cài package. Từ thư mục `dicot-encot/` (bản clone nên tạo icon trước):
+Cần Node.js, không cần cài package. Từ thư mục `dicot-encot/`:
 
 ```bash
 node tests/run-tests.js
