@@ -1,0 +1,71 @@
+PASS base64 roundtrip tieng Viet
+PASS url roundtrip tieng Viet
+PASS html roundtrip tieng Viet
+PASS unicode roundtrip tieng Viet
+PASS hex roundtrip tieng Viet
+PASS binary roundtrip tieng Viet
+PASS base32 roundtrip tieng Viet
+PASS rot13 roundtrip tieng Viet
+PASS auto base64 -> base64
+PASS auto url -> url
+PASS auto html -> html
+PASS auto unicode -> unicode
+PASS auto hex -> hex
+PASS auto binary -> binary
+PASS auto base32 -> base32
+PASS JWT decode
+PASS auto JWT
+PASS hash md5
+PASS hash md5 abc
+PASS hash sha1
+PASS hash sha1 abc
+PASS hash sha256
+PASS hash sha256 abc
+PASS hash sha384
+PASS hash sha384 abc
+PASS hash sha512
+PASS hash sha512 abc
+PASS hash khong decode nguoc
+PASS Base64 sai bao loi
+PASS menu chuot phai chi 1 muc Decode
+PASS menu Decode co 10 loai
+PASS to den > Decode > Tu nhan dien
+PASS to den > Decode > Hex
+PASS popup du o nhap/nut
+PASS ket qua chuot phai hien vao o nhap/ket qua
+PASS nut Encode
+PASS nut Dua ket qua len tren
+PASS nut Decode
+PASS nut Chep ket qua
+PASS nut Hash mac dinh SHA-256
+PASS nut Hash MD5
+PASS nut Xoa
+PASS manifest MV3 + contextMenus
+PASS du file manifest tham chieu
+PASS khong gui mang
+PASS nhan tieng Viet
+PASS ten addon tieng Viet
+PASS Base64 chi dau = bao loi
+PASS Base32 thieu ky tu bao loi
+PASS HTML ten day du + &#X
+PASS URL dau + la khoang trang
+PASS Hex 0x tung byte
+PASS auto Hex 0x
+PASS Unicode chu hoa + emoji
+PASS JWT Bearer chu ky rong
+PASS auto JWT Bearer
+PASS auto khong nhan ma gia
+PASS van ban dai base64
+PASS van ban dai base32
+PASS van ban dai hex
+PASS van ban dai binary
+PASS van ban dai unicode
+PASS van ban dai html
+PASS van ban dai url
+PASS MD5 van ban dai
+PASS khoa chuot phai rieng tung lan
+PASS popup co logo + ten Dicot
+PASS popup gon trong 600px (5 dong)
+PASS icon logo 128 that
+
+TONG: 69 PASS, 0 FAIL

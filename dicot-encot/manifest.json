@@ -1,0 +1,29 @@
+{
+  "action": {
+    "default_icon": {
+      "128": "icons/icon128.png",
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png"
+    },
+    "default_popup": "popup.html",
+    "default_title": "Dicot & Encot"
+  },
+  "description": "Tô đen chữ, bấm chuột phải để giải mã. Có ô nhập code để mã hóa, giải mã, tạo hash và so sánh hai nội dung ngay trên máy.",
+  "icons": {
+    "128": "icons/icon128.png",
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png"
+  },
+  "manifest_version": 3,
+  "name": "Dicot & Encot",
+  "version": "1.0.3",
+  "permissions": [
+    "contextMenus",
+    "storage"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  }
+}

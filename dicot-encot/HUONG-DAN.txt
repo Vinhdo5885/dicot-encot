@@ -1,0 +1,27 @@
+DICOT & ENCOT 1.0.3
+
+CÀI ĐẶT
+1. Giải nén file ZIP.
+2. Mở Chrome, vào chrome://extensions
+3. Bật Developer mode (Chế độ nhà phát triển).
+4. Bấm Load unpacked (Tải tiện ích đã giải nén).
+5. Chọn thư mục dicot-encot
+6. Ghim biểu tượng Dicot & Encot lên thanh công cụ.
+Nếu đã cài bản cũ (Encode Decode hoặc Mã hóa Giải mã) thì gỡ bản cũ trước, tránh có hai addon.
+
+CÁCH DÙNG
+- Tô đen đoạn mã trên trang web > bấm chuột phải > Giải mã > Tự nhận diện, hoặc chọn đúng loại mã.
+- Bấm biểu tượng addon để mở ô nhập code: chọn loại mã, dán code hoặc nội dung, rồi bấm Mã hóa, Giải mã hoặc Hash.
+- Hash có MD5, SHA-1, SHA-256, SHA-384, SHA-512. Hash là một chiều, không giải mã ngược lại được.
+- Mọi thứ chạy ngay trên máy, không gửi nội dung lên mạng.
+- Menu chuột phải không hiện trên các trang nội bộ của Chrome như chrome://extensions
+
+BẢN 1.0.3
+- Tự nhận diện: mã rõ thì tự giải; mã mơ hồ (ví dụ 4141) addon hiện các khả năng kèm mức tin cậy để bạn chọn, không tự đoán. ROT13 luôn là khả năng thấp.
+- Có thêm Base64URL; URL có hai lựa chọn: thành phần (một đoạn chữ) và toàn bộ link (giữ nguyên :// ? =).
+- So sánh hai nội dung: mở mục "So sánh hai nội dung bằng hash", nội dung 1 là ô nhập code, dán nội dung 2 rồi bấm So sánh. Mặc định SHA-256.
+- MD5 và SHA-1 yếu, không dùng cho bảo mật. Hash thường (kể cả SHA-256) không phải cách lưu mật khẩu.
+- JWT: addon chỉ đọc nội dung và kiểm tra định dạng, không xác minh chữ ký. Payload có thể chứa thông tin nhạy cảm, đừng chia sẻ token.
+- Nội dung quá lớn sẽ bị chặn kèm giới hạn cụ thể (ví dụ mã hóa Nhị phân tối đa 262.144 ký tự) để popup không treo.
+- Kết quả chuột phải chỉ giữ tạm 2 phút rồi tự xóa.
+- Chuỗi rỗng xử lý được: hash ra digest chuẩn, mã hóa/giải mã ra chuỗi rỗng và addon nói rõ.

@@ -1,0 +1,90 @@
+Tong 346 {"PASS":293,"FAIL":31,"BLOCKED":21,"NOT TESTED":1}
+FAIL ENC-017 Medium base64 chuỗi rỗng | input:  | actual: ERROR: Dán code hoặc nội dung vào ô nhập trước.
+FAIL ENC-034 Medium url chuỗi rỗng | input:  | actual: ERROR: Dán code hoặc nội dung vào ô nhập trước.
+FAIL ENC-051 Medium html chuỗi rỗng | input:  | actual: ERROR: Dán code hoặc nội dung vào ô nhập trước.
+FAIL ENC-068 Medium unicode chuỗi rỗng | input:  | actual: ERROR: Dán code hoặc nội dung vào ô nhập trước.
+FAIL ENC-085 Medium hex chuỗi rỗng | input:  | actual: ERROR: Dán code hoặc nội dung vào ô nhập trước.
+FAIL ENC-102 Medium binary chuỗi rỗng | input:  | actual: ERROR: Dán code hoặc nội dung vào ô nhập trước.
+FAIL ENC-119 Medium base32 chuỗi rỗng | input:  | actual: ERROR: Dán code hoặc nội dung vào ô nhập trước.
+FAIL ENC-136 Medium rot13 chuỗi rỗng | input:  | actual: ERROR: Dán code hoặc nội dung vào ô nhập trước.
+FAIL ENC-162 Low Encode có tạo Base64URL riêng không | input: hello-world? | actual: aGVsbG8td29ybGQ/
+FAIL DEC-020 Low Phân biệt encodeURIComponent/encodeURI | input: https://x.vn/a b?x=1 | actual: Chỉ một lựa chọn URL (encodeURIComponent)
+FAIL DEC-031 Low Unicode lone surrogate | input: \uD83D | actual: �
+FAIL AUT-009 Medium Nhận ROT13 | input: Uryyb Jbeyq | actual: ERROR: Chưa tự nhận diện được mã này. Chọn đúng loại mã rồi bấm Giải mã.
+FAIL AUT-012 Medium Mơ hồ: 4141 là số thường hay Hex | input: 4141 | actual: hex: AA
+FAIL AUT-013 Medium Mơ hồ: TWFu là chữ thường hay Base64 | input: TWFu | actual: base64: Man
+FAIL AUT-014 Medium Mơ hồ: a b có khoảng trắng | input: a b | actual: base64: i
+FAIL AUT-015 Medium Trộn Base64 + URL | input: SGVsbG8=%20 | actual: url: SGVsbG8= 
+FAIL JWT-005 Low Cảnh báo Payload nhạy cảm | input: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6ImsxIn0.eyJ0ZW4i | actual: Header:
+{
+  "alg": "HS256",
+  "typ": "JWT",
+  "kid": "k1"
+}
+
+Payload:
+{
+  "ten": "Người dùng giả",
+ 
+FAIL JWT-006 Low exp đã hết hạn (exp=1) | input: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6ImsxIn0.eyJ0ZW4i | actual: Header:
+{
+  "alg": "HS256",
+  "typ": "JWT",
+  "kid": "k1"
+}
+
+Payload:
+{
+  "ten": "Người dùng giả",
+ 
+FAIL JWT-015 Medium Ký tự lạ | input: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6ImsxIn0.eyJ0ZW4i | actual: Header:
+{
+  "alg": "HS256",
+  "typ": "JWT",
+  "kid": "k1"
+}
+
+Payload:
+{
+  "ten": "Người dùng giả",
+ 
+FAIL HSH-001 Medium MD5 đối chiếu Node crypto (rỗng) | input:  | actual: ERROR: Dán code hoặc nội dung vào ô nhập trước.
+FAIL HSH-009 Medium SHA1 đối chiếu Node crypto (rỗng) | input:  | actual: ERROR: Dán code hoặc nội dung vào ô nhập trước.
+FAIL HSH-017 Medium SHA256 đối chiếu Node crypto (rỗng) | input:  | actual: ERROR: Dán code hoặc nội dung vào ô nhập trước.
+FAIL HSH-025 Medium SHA384 đối chiếu Node crypto (rỗng) | input:  | actual: ERROR: Dán code hoặc nội dung vào ô nhập trước.
+FAIL HSH-033 Medium SHA512 đối chiếu Node crypto (rỗng) | input:  | actual: ERROR: Dán code hoặc nội dung vào ô nhập trước.
+FAIL HSH-041 Medium Chức năng so sánh hai nội dung trong giao diện | input: popup.html | actual: Chỉ một ô nhập, không có chức năng so sánh
+FAIL HSH-042 Low Cảnh báo MD5/SHA-1 yếu, hash không phải password hashing | input: popup.html + HUONG-DAN.txt | actual: Không có cảnh báo nào
+FAIL SEC-009 Medium Lưu trữ nội dung người dùng/JWT | input: background.js + popup.js | actual: chrome.storage.session giữ nguyên input+output tới khi popup đọc; không TTL, popup không mở thì còn 
+FAIL SEC-010 Medium Giới hạn kích thước input chống treo | input: codec.js + popup.js | actual: Không giới hạn; chạy đồng bộ trên luồng giao diện
+FAIL SEC-011 Medium Quota storage.session với đoạn chọn lớn | input: background.js:66-76 | actual: await set() ngoài try; lỗi quota thành unhandled rejection, cửa sổ không mở, không thông báo
+FAIL LIC-001 Low License sản phẩm và bảng HTML5 | input: toàn bộ thư mục | actual: Không LICENSE; bảng HTML_NAMED 2.125 tên, một dòng 32.998 ký tự, không ghi nguồn trong code
+FAIL ARC-005 Low Test nằm trong gói sản phẩm | input: dicot-encot/ | actual: Không có test trong gói; test.js nằm ngoài thư mục sản phẩm
+
+PERF
+base64 mã hóa 1024 0.1ms heapΔ0MB out=1368
+hex mã hóa 1024 0.1ms heapΔ0.1MB out=2048
+binary mã hóa 1024 0.1ms heapΔ0.1MB out=9215
+base32 mã hóa 1024 0ms heapΔ0.1MB out=1640
+unicode mã hóa 1024 0.2ms heapΔ0.1MB out=6144
+html mã hóa 1024 0.1ms heapΔ0MB out=1024
+SHA-256 1024 0.2ms heapΔ0MB out=64
+MD5 tự cài 1024 0.1ms heapΔ0MB out=32
+base64 mã hóa 102400 3.1ms heapΔ1.2MB out=136536
+hex mã hóa 102400 29.2ms heapΔ4.9MB out=204800
+binary mã hóa 102400 37.2ms heapΔ6.4MB out=921599
+base32 mã hóa 102400 22.3ms heapΔ-6.7MB out=163840
+unicode mã hóa 102400 21.3ms heapΔ14.2MB out=614400
+html mã hóa 102400 6.2ms heapΔ1.9MB out=102400
+SHA-256 102400 3.7ms heapΔ-17.8MB out=64
+MD5 tự cài 102400 6.5ms heapΔ1.5MB out=32
+base64 mã hóa 1048576 16.1ms heapΔ11.5MB out=1398104
+hex mã hóa 1048576 287.6ms heapΔ71.5MB out=2097152
+binary mã hóa 1048576 357.5ms heapΔ17.6MB out=9437183
+base32 mã hóa 1048576 147.3ms heapΔ14.4MB out=1677728
+unicode mã hóa 1048576 297.1ms heapΔ59.5MB out=6291456
+html mã hóa 1048576 61ms heapΔ17.3MB out=1048576
+SHA-256 1048576 12.1ms heapΔ0MB out=64
+MD5 tự cài 1048576 81.4ms heapΔ-192.7MB out=32
+Base64 mã hóa 5 MB 83.9ms heapΔ57.4MB out=6990508
+SHA-256 5 MB 14.8ms heapΔ0MB out=64
