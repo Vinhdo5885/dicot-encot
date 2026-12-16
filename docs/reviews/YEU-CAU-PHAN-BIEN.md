@@ -4,7 +4,7 @@
 
 - Kho: `Vinhdo5885/dicot-encot`
 - Phiên bản: Dicot & Encot **1.0.3**
-- Commit `main` được phản biện: `bb9248d5e464d03aa9d4f03e261b24a66be18d23`
+- Commit `main` được phản biện: `224c07e5d99f285169f9c3e9d0175aace99a5157`
 - Nhánh ghi báo cáo: `review/phan-bien`
 - Mã nguồn addon: `dicot-encot/`
 - Kiểm toán bản 1.0.2: `docs/QA-AUDIT-1.0.2/`
@@ -28,17 +28,11 @@ Phản biện bằng bằng chứng trong mã nguồn và test, không chép l�
 - Kết quả hiện có là Node + DOM/Chrome giả lập: 101 + 69 test đạt; QA 346 ca gồm 325 PASS, 0 FAIL, **21 BLOCKED**, 0 NOT TESTED.
 - 21 ca BLOCKED gồm Chrome thật, cài Load unpacked, popup và mọi nút, clipboard thật, menu chuột phải trên trang thật/trang động, service worker khởi động lại, console, Network DevTools, chiều cao popup và dark mode.
 - Không biến mock, đọc mã nguồn hay test Node thành bằng chứng Chrome thật. Chỉ ghi Chrome thật đạt khi đã thực sự chạy trên Chrome và nêu phiên bản Chrome, hệ điều hành, các bước cùng kết quả.
-- Kho chỉ có file chữ, không có PNG trực tiếp. Nêu rõ nếu điều này ảnh hưởng việc kiểm tra.
+- Icon PNG thật có sẵn trong `dicot-encot/icons/`; clone xong Load unpacked thư mục `dicot-encot` ngay.
 
-## Chạy test và tạo icon
+## Chạy test
 
-Cần Node.js, không cần cài package. Ở thư mục gốc kho:
-
-```bash
-node scripts/tao-icon-png.js
-```
-
-Lệnh này tạo 4 icon PNG vào `dicot-encot/icons/` và tự kiểm tra SHA-256. Sau đó, từ thư mục `dicot-encot/`:
+Cần Node.js, không cần cài package. Từ thư mục `dicot-encot/`:
 
 ```bash
 node tests/run-tests.js
