@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dicot &amp; Encot</title>
+  <link rel="icon" type="image/png" href="icons/icon32.png">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <main class="bubble">
+    <header class="app-header">
+      <img src="icons/icon128.png" alt="" width="34" height="34">
+      <h1>Dicot &amp; Encot <span class="version">v1.0.20</span></h1>
+    </header>
+
+    <div class="toolbar">
+      <label class="sr-only" for="type">Loại mã</label>
+      <select id="type" name="type">
+        <optgroup label="Mã hóa / Giải mã">
+          <option value="auto">Tự nhận diện (Base64)</option>
+          <option value="base64">Base64</option>
+          <option value="base64url">Base64URL</option>
+          <option value="url">URL — thành phần</option>
+          <option value="urlfull">URL — toàn bộ link</option>
+          <option value="html">HTML</option>
+          <option value="unicode">Unicode</option>
+          <option value="hex">Hex</option>
+          <option value="binary">Nhị phân</option>
+          <option value="base32">Base32</option>
+          <option value="rot13">ROT13</option>
+          <option value="jwt">JWT (chỉ giải mã)</option>
+        </optgroup>
+        <optgroup label="Hash">
+          <option value="md5">MD5 (yếu)</option>
+          <option value="sha1">SHA-1 (yếu)</option>
+          <option value="sha256">SHA-256</option>
+          <option value="sha384">SHA-384</option>
+          <option value="sha512">SHA-512</option>
+        </optgroup>
+      </select>
+      <button type="button" id="mode-decode" class="icon-button is-active" aria-pressed="true"
+        aria-label="Giải mã (Decode)" title="Giải mã (Decode)">
+        <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><path d="M12 2a5 5 0 0 1 5 5v1h-2V7a3 3 0 1 0-6 0v3h9a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h1V7a5 5 0 0 1 5-5z"/></svg>
+      </button>
+      <button type="button" id="mode-encode" class="icon-button" aria-pressed="false"
+        aria-label="Mã hóa (Encode)" title="Mã hóa (Encode)">
+        <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><path d="M12 2a5 5 0 0 0-5 5v3H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2h-1V7a5 5 0 0 0-5-5zm-3 8V7a3 3 0 1 1 6 0v3H9z"/></svg>
+      </button>
+      <button type="button" id="compare-open" class="icon-button" aria-expanded="false" aria-controls="compare-box"
+        aria-label="So sánh hai nội dung bằng hash" title="So sánh hash">
+        <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><path d="M4 4h7v16H4V4zm2 2v12h3V6H6zm7-2h7v16h-7V4zm2 2v12h3V6h-3z"/></svg>
+      </button>
+      <button type="button" id="history" class="icon-button" aria-expanded="false" aria-controls="history-panel"
+        aria-label="Lịch sử" title="Lịch sử">
+        <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><path d="M12 5a7 7 0 1 1-6.3 4H3.5L6 5.5 8.5 9H6.6A5.5 5.5 0 1 0 12 6.5V5zm-1 3h2v5l4 2.4-1 1.7-5-3V8z"/></svg>
+      </button>
+      <button type="button" id="side-help-open" class="icon-button" aria-expanded="false" aria-controls="side-help"
+        aria-label="Đổi bên thanh bên" title="Đổi bên thanh bên">
+        <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><path d="M4 7h13.2l-3.6-3.6L15 2l6 6-6 6-1.4-1.4L17.2 9H4V7zm16 10H6.8l3.6 3.6L9 22l-6-6 6-6 1.4 1.4L6.8 15H20v2z"/></svg>
+      </button>
+      <button type="button" id="clear" class="icon-button"
+        aria-label="Xóa sạch" title="Xóa sạch">
+        <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><path d="M9 3h6l1 2h4v2H4V5h4l1-2zm-3 6h12l-1 12H7L6 9zm4 2v8h2v-8h-2zm4 0v8h2v-8h-2z"/></svg>
+      </button>
+    </div>
+
+    <section id="side-help" class="panel side-help" hidden aria-labelledby="side-help-title">
+      <div class="panel-head">
+        <h2 id="side-help-title">Đổi bên thanh bên</h2>
+        <button type="button" id="side-help-close" class="icon-button"
+          aria-label="Đóng hướng dẫn đổi bên" title="Đóng (Esc)">
+          <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><path d="M6.4 5L12 10.6 17.6 5 19 6.4 13.4 12l5.6 5.6-1.4 1.4L12 13.4 6.4 19 5 17.6 10.6 12 5 6.4z"/></svg>
+        </button>
+      </div>
+      <p>Firefox không cho addon tự mở <strong>about:config</strong>, tự dán
+        hay tự đổi bên. Đây là cách ít bước nhất:</p>
+      <div class="side-help-actions">
+        <button type="button" id="side-help-copy-address" class="small-button primary">Chép địa chỉ mở sẵn khóa</button>
+      </div>
+      <ol>
+        <li>Dán vào thanh địa chỉ Firefox (Ctrl+V).</li>
+        <li>Bấm <strong>Enter</strong>. Nếu Firefox hỏi cảnh báo, bấm
+          <strong>Chấp nhận rủi ro và tiếp tục</strong>; khóa
+          <code>sidebar.position_start</code> hiện sẵn.</li>
+        <li>Bấm nút chuyển đổi hai mũi tên cạnh khóa thành
+          <strong>false</strong>. Chỉ đổi đúng khóa này.</li>
+      </ol>
+      <p>Cách khác: chuột phải nút sidebar trên thanh công cụ Firefox,
+        chọn <strong>Customize sidebar</strong>, rồi tích
+        <strong>Move sidebar to the right</strong>.</p>
+      <div class="side-help-actions">
+        <button type="button" id="side-help-copy-key" class="small-button">Chép riêng khóa</button>
+        <span id="side-help-status" role="status" aria-live="polite"></span>
+      </div>
+    </section>
+
+    <section id="candidates" hidden aria-labelledby="candidates-title">
+      <h2 id="candidates-title" class="sr-only">Chọn khả năng đúng</h2>
+      <div id="candidates-list"></div>
+    </section>
+
+    <div class="result-wrap">
+      <div class="result-view" id="result-view">
+        <div class="gutter" id="gutter" aria-hidden="true">1</div>
+        <div class="editor-wrap">
+          <pre id="output" aria-hidden="true"></pre>
+          <textarea id="input" name="input" autocomplete="off" spellcheck="false"
+            aria-label="Vùng mã: dán hoặc gõ mã vào đây rồi bấm biểu tượng Decode hoặc Encode"
+            placeholder="Dán mã vào đây rồi bấm biểu tượng ổ khóa mở…"></textarea>
+        </div>
+      </div>
+      <div class="result-actions">
+        <button type="button" id="copy" class="icon-button" disabled
+          aria-label="Copy kết quả" title="Copy">
+          <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><path d="M8 8h12v14H8V8zm-4-6h12v2H6v12H4V2z"/></svg>
+        </button>
+        <div class="save-wrap">
+          <button type="button" id="save" class="icon-button" disabled aria-haspopup="menu" aria-expanded="false" aria-controls="save-menu"
+            aria-label="Tải kết quả về file" title="Tải về">
+            <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><path d="M11 3h2v10.2l3.6-3.6L18 11l-6 6-6-6 1.4-1.4L11 13.2V3zM5 19h14v2H5v-2z"/></svg>
+          </button>
+          <div id="save-menu" class="save-menu" role="menu" hidden>
+            <button type="button" id="save-xml" role="menuitem">Tải .xml</button>
+            <button type="button" id="save-json" role="menuitem">Tải .json</button>
+            <button type="button" id="save-txt" role="menuitem">Tải .txt</button>
+          </div>
+        </div>
+        <button type="button" id="format" class="icon-button" disabled
+          aria-label="Định dạng XML hoặc JSON" title="Định dạng">
+          <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><path d="M8.7 6.3L3.4 11.6a1 1 0 0 0 0 1.4l5.3 5.3 1.4-1.4L5.5 12l4.6-4.6-1.4-1.1zm6.6 0l-1.4 1.4 4.6 4.6-4.6 4.6 1.4 1.4 5.3-5.3a1 1 0 0 0 0-1.4l-5.3-4.3zM13.6 3l-3.2 18h-2L11.6 3h2z"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="status-row">
+      <p id="counts"><span id="counts-text">Số dòng: 0 · Số ký tự: 0</span></p>
+      <p id="status-wrap"><span id="status" role="status" aria-live="polite"></span></p>
+    </div>
+
+    <section id="history-panel" class="panel" hidden aria-labelledby="history-title">
+      <div class="panel-head">
+        <h2 id="history-title">Lịch sử</h2>
+        <button type="button" id="history-clear" class="small-button">Xóa lịch sử</button>
+      </div>
+      <label class="history-toggle-label" for="history-toggle">
+        <input type="checkbox" id="history-toggle" name="history-toggle">
+        Cho phép lưu lịch sử nội dung trên máy này
+      </label>
+      <p class="history-warning">Mặc định tắt: addon không lưu nội dung. Bật lên mới lưu
+        trên máy này, không gửi mạng. Nội dung HIS có thể chứa thông tin bệnh nhân,
+        cân nhắc trước khi bật.</p>
+      <p id="history-status" role="status" aria-live="polite">Lịch sử đang tắt, không lưu nội dung.</p>
+      <div id="history-list"></div>
+    </section>
+
+    <section id="compare-box" class="panel" hidden aria-labelledby="compare-title">
+      <h2 id="compare-title" class="sr-only">So sánh hai nội dung bằng hash</h2>
+      <div class="compare-row">
+        <label class="sr-only" for="compare-type">Loại hash</label>
+        <select id="compare-type" name="compare-type">
+          <option value="sha256" selected>SHA-256</option>
+          <option value="sha384">SHA-384</option>
+          <option value="sha512">SHA-512</option>
+          <option value="md5">MD5 (yếu)</option>
+          <option value="sha1">SHA-1 (yếu)</option>
+        </select>
+        <button type="button" id="compare" class="small-button primary">So sánh</button>
+      </div>
+      <label class="sr-only" for="input2">Nội dung thứ hai (so với vùng mã ở trên)</label>
+      <textarea id="input2" name="input2" rows="3" autocomplete="off" spellcheck="false"
+        placeholder="Dán nội dung thứ hai vào đây…"></textarea>
+    </section>
+    <div class="search-bar" id="search-bar" role="search">
+      <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><path d="M10 2a8 8 0 1 0 4.9 14.3l5 5 1.4-1.4-5-5A8 8 0 0 0 10 2zm0 2a6 6 0 1 1 0 12 6 6 0 0 1 0-12z"/></svg>
+      <label class="sr-only" for="search-input">Tìm trong kết quả</label>
+      <input type="text" id="search-input" name="search" autocomplete="off" spellcheck="false"
+        placeholder="Tìm trong kết quả… (Ctrl+F)">
+      <span id="search-count" aria-live="polite">0/0</span>
+      <button type="button" id="search-prev" class="icon-button" disabled
+        aria-label="Kết quả tìm trước" title="Kết quả trước (Shift+Enter)">
+        <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><path d="M12 7l7 7-1.4 1.4L12 9.8l-5.6 5.6L5 14l7-7z"/></svg>
+      </button>
+      <button type="button" id="search-next" class="icon-button" disabled
+        aria-label="Kết quả tìm tiếp theo" title="Kết quả tiếp theo (Enter)">
+        <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><path d="M12 17L5 10l1.4-1.4L12 14.2l5.6-5.6L19 10l-7 7z"/></svg>
+      </button>
+      <button type="button" id="search-clear" class="icon-button" disabled
+        aria-label="Xóa tìm kiếm" title="Xóa tìm kiếm (Esc)">
+        <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><path d="M6.4 5L12 10.6 17.6 5 19 6.4 13.4 12l5.6 5.6-1.4 1.4L12 13.4 6.4 19 5 17.6 10.6 12 5 6.4z"/></svg>
+      </button>
+      <label class="search-highlight-all" for="search-highlight-all">
+        <input type="checkbox" id="search-highlight-all" name="search-highlight-all" checked>
+        Tô sáng tất cả
+      </label>
+    </div>
+  </main>
+  <script src="html-entities.js"></script>
+  <script src="codec.js"></script>
+  <script src="pretty.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

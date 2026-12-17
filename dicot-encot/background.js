@@ -1,94 +1,102 @@
 "use strict";
 
-importScripts("html-entities.js", "codec.js");
+// Chrome: service worker tự nạp mã dùng chung. Firefox: manifest background.scripts
+// đã nạp html-entities.js và codec.js trước file này, event page không có importScripts.
+if (typeof importScripts === "function") importScripts("html-entities.js", "codec.js", "pretty.js", "quick.js");
 
-const LABELS = {
-  auto: "Tự nhận diện", base64: "Base64", base64url: "Base64URL",
-  url: "URL — thành phần", urlfull: "URL — toàn bộ link", html: "HTML",
-  unicode: "Unicode", hex: "Hex", binary: "Nhị phân", base32: "Base32",
-  rot13: "ROT13", jwt: "JWT"
-};
-const DECODE_TYPES = ["auto", "base64", "base64url", "url", "urlfull", "html",
-  "unicode", "hex", "binary", "base32", "rot13", "jwt"];
+// Firefox dùng browser.* (Promise); Chrome MV3 dùng chrome.* (Promise).
+const ext = (typeof browser !== "undefined" && browser.runtime) ? browser : chrome;
+
+const LABELS = QuickDetect.LABELS;
 // Dữ liệu tạm chuột phải chỉ sống 2 phút (BUG-05).
 const PENDING_TTL_MS = 2 * 60 * 1000;
 
 async function cleanupPending() {
   try {
-    const all = await chrome.storage.session.get(null);
+    const all = await ext.storage.session.get(null);
     const now = Date.now();
-    const dead = Object.keys(all || {}).filter((key) => key.startsWith("pending:") &&
+    const dead = Object.keys(all || {}).filter((key) => (key.startsWith("pending:") || key.startsWith("handoff:")) &&
       (!all[key] || typeof all[key].expiresAt !== "number" || all[key].expiresAt <= now));
-    if (dead.length) await chrome.storage.session.remove(dead);
+    if (dead.length) await ext.storage.session.remove(dead);
   } catch {
-    // Dọn dẹp thất bại không được chặn menu; popup vẫn tự từ chối dữ liệu hết hạn.
+    // Dọn dẹp thất bại không được chặn menu; trang kết quả vẫn tự từ chối dữ liệu hết hạn.
   }
 }
 
 function flagError(text) {
   // Không xin thêm quyền notifications: dấu ! trên biểu tượng là phản hồi nhìn thấy được.
   try {
-    if (chrome.action && chrome.action.setBadgeText) {
-      chrome.action.setBadgeText({ text: "!" });
-      chrome.action.setTitle({ title: "Dicot & Encot — " + text });
+    if (ext.action && ext.action.setBadgeText) {
+      Promise.resolve(ext.action.setBadgeText({ text: "!" })).catch(() => {});
+      Promise.resolve(ext.action.setTitle({ title: "Dicot & Encot — " + text })).catch(() => {});
     }
   } catch { /* không còn đường báo nào khác trong quyền hiện có */ }
 }
 function clearErrorFlag() {
   try {
-    if (chrome.action && chrome.action.setBadgeText) {
-      chrome.action.setBadgeText({ text: "" });
-      chrome.action.setTitle({ title: "Dicot & Encot" });
+    if (ext.action && ext.action.setBadgeText) {
+      Promise.resolve(ext.action.setBadgeText({ text: "" })).catch(() => {});
+      Promise.resolve(ext.action.setTitle({ title: "Dicot & Encot" })).catch(() => {});
     }
   } catch { /* bỏ qua */ }
 }
 
-function setupMenus() {
-  chrome.contextMenus.removeAll(() => {
-    chrome.contextMenus.create({ id: "decode", title: "Giải mã", contexts: ["selection"] });
-    for (const type of DECODE_TYPES) {
-      chrome.contextMenus.create({
-        id: "decode:" + type, parentId: "decode",
-        title: LABELS[type], contexts: ["selection"]
-      });
-    }
-  });
+async function setupMenus() {
+  try {
+    await ext.contextMenus.removeAll();
+    // Chỉ một mục bấm được: bấm là Quick Decode chạy ngay, không submenu chọn loại.
+    ext.contextMenus.create({ id: "decode",
+      title: "Dicot & Encot — Giải mã nhanh", contexts: ["selection"] });
+  } catch { /* menu cũ vẫn dùng được; lần khởi động sau sẽ tạo lại */ }
   cleanupPending();
 }
 
-chrome.runtime.onInstalled.addListener(setupMenus);
-chrome.runtime.onStartup.addListener(setupMenus);
-cleanupPending(); // mỗi lần service worker khởi động
+ext.runtime.onInstalled.addListener(setupMenus);
+ext.runtime.onStartup.addListener(setupMenus);
+cleanupPending(); // mỗi lần nền khởi động
 
-chrome.contextMenus.onClicked.addListener(async (info) => {
+async function resultWindowSize() {
+  // Popup kết quả nhỏ hẹp mặc định; màn hình/cửa sổ nhỏ thì co theo,
+  // không vượt quá 92% kích thước hiện tại. Người dùng vẫn kéo giãn được.
+  let width = 560;
+  let height = 720;
+  try {
+    if (ext.windows && ext.windows.getCurrent) {
+      const current = await ext.windows.getCurrent({ populate: false });
+      if (current && current.width > 0)
+        width = Math.min(width, Math.floor(current.width * 0.92));
+      if (current && current.height > 0)
+        height = Math.min(height, Math.floor(current.height * 0.92));
+    }
+  } catch { /* dùng kích thước mặc định */ }
+  return { width, height };
+}
+
+async function openResultWindow(path) {
+  const size = await resultWindowSize();
+  await ext.windows.create({
+    url: ext.runtime.getURL(path),
+    type: "popup", width: size.width, height: size.height, focused: true
+  });
+}
+
+ext.contextMenus.onClicked.addListener(async (info) => {
   const input = info.selectionText || "";
-  const parts = String(info.menuItemId).split(":");
-  if (!input || parts.length !== 2 || parts[0] !== "decode") return;
+  if (!input || info.menuItemId !== "decode") return;
   await cleanupPending();
 
-  let type = parts[1];
+  let type = "auto";
   let output = "";
   let message = "";
   let isError = false;
   let candidates = null;
   try {
-    if (type === "auto") {
-      const result = await Codec.detectCandidates(input);
-      if (result.status === "clear") {
-        type = result.candidates[0].type;
-        output = result.candidates[0].output;
-        message = "Đã tự nhận diện: " + LABELS[type] + " (tin cậy " +
-          result.candidates[0].confidence + ", " + result.candidates[0].score + "/100).";
-      } else if (result.status === "ambiguous") {
-        candidates = result.candidates;
-        message = "Mã này mơ hồ. Chọn khả năng đúng ở dưới, addon không tự đoán.";
-      } else {
-        throw new Error("Chưa tự nhận diện được mã này. Chọn đúng loại mã rồi bấm Giải mã.");
-      }
-    } else {
-      output = await Codec.convert(type, "decode", input);
-      message = "Đã giải mã.";
-    }
+    const detected = await QuickDetect.detect(input);
+    type = detected.type;
+    output = detected.output;
+    message = detected.message;
+    candidates = detected.candidates;
+    isError = detected.status === "error";
   } catch (error) {
     message = error.message;
     isError = true;
@@ -97,30 +105,148 @@ chrome.contextMenus.onClicked.addListener(async (info) => {
   const id = crypto.randomUUID();
   const key = "pending:" + id;
   try {
-    await chrome.storage.session.set({
+    // Mã gốc giữ trong dữ liệu tạm TTL 2 phút để trang kết quả hiện xem trước
+    // rút gọn, đổi loại mã ở dropdown và mang sang giao diện chính khi cần.
+    await ext.storage.session.set({
       [key]: { type, input, output, message, isError, candidates,
         createdAt: Date.now(), expiresAt: Date.now() + PENDING_TTL_MS }
     });
   } catch {
-    // Quota/lỗi lưu tạm (BUG-07): mở cửa sổ báo lỗi không kèm dữ liệu.
+    // Quota/lỗi lưu tạm (BUG-07): mở trang kết quả báo lỗi không kèm dữ liệu.
     try {
-      await chrome.windows.create({
-        url: chrome.runtime.getURL("popup.html?error=storage"),
-        type: "popup", width: 460, height: 680, focused: true
-      });
+      await openResultWindow("result.html?error=storage");
     } catch {
       flagError("không lưu tạm và không mở được cửa sổ kết quả");
     }
     return;
   }
   try {
-    await chrome.windows.create({
-      url: chrome.runtime.getURL("popup.html?id=" + encodeURIComponent(id)),
-      type: "popup", width: 460, height: 680, focused: true
-    });
+    await openResultWindow("result.html?id=" + encodeURIComponent(id));
     clearErrorFlag();
   } catch {
-    try { await chrome.storage.session.remove(key); } catch { /* TTL sẽ dọn */ }
+    try { await ext.storage.session.remove(key); } catch { /* TTL sẽ dọn */ }
     flagError("không mở được cửa sổ kết quả, hãy thử lại");
   }
 });
+
+// Giao diện chính mở thành thanh bên (sidebar) trên Firefox qua
+// sidebar_action trong manifest; bấm biểu tượng gọi sidebarAction.toggle()
+// NGAY trong handler (không await trước, kẻo mất user gesture và Firefox
+// từ chối), bấm lại đóng. Vị trí trái/phải do cài đặt sidebar của người
+// dùng quyết định, addon không ép được sang phải. Trình duyệt không có
+// sidebarAction (Chrome: bản này không khai sidePanel/sidePanel permission
+// để tránh Firefox cảnh báo quyền lạ) hoặc toggle lỗi thì fallback mở cửa
+// sổ chính 1020×860 như cũ. Id cửa sổ fallback giữ trong session để
+// service worker khởi động lại vẫn tìm được; không thêm quyền.
+let mainWindowId = null;
+
+async function mainWindowSize() {
+  let width = 1020;
+  let height = 860;
+  try {
+    if (ext.windows && ext.windows.getCurrent) {
+      const current = await ext.windows.getCurrent({ populate: false });
+      if (current && current.width > 0)
+        width = Math.min(width, Math.floor(current.width * 0.92));
+      if (current && current.height > 0)
+        height = Math.min(height, Math.floor(current.height * 0.92));
+    }
+  } catch { /* dùng kích thước mặc định */ }
+  return { width, height };
+}
+
+async function findMainWindow() {
+  let id = mainWindowId;
+  if (id === null) {
+    try {
+      const data = await ext.storage.session.get("mainWindowId");
+      id = data && typeof data.mainWindowId === "number" ? data.mainWindowId : null;
+    } catch { id = null; }
+  }
+  if (id === null || !ext.windows || !ext.windows.get) return null;
+  try {
+    const win = await ext.windows.get(id, { populate: false });
+    if (win && win.id === id) { mainWindowId = id; return win; }
+  } catch { /* cửa sổ đã đóng */ }
+  mainWindowId = null;
+  try { await ext.storage.session.remove("mainWindowId"); } catch { /* bỏ qua */ }
+  return null;
+}
+
+async function openMainWindow(handoff) {
+  if (handoff) {
+    await ext.storage.session.set({
+      "handoff:current": {
+        input: typeof handoff.input === "string" ? handoff.input : "",
+        output: typeof handoff.output === "string" ? handoff.output : "",
+        type: typeof handoff.type === "string" ? handoff.type : "auto",
+        createdAt: Date.now(), expiresAt: Date.now() + PENDING_TTL_MS
+      }
+    });
+  }
+  const existing = await findMainWindow();
+  if (existing) {
+    await ext.windows.update(existing.id, { focused: true });
+    clearErrorFlag();
+    return existing;
+  }
+  const size = await mainWindowSize();
+  const win = await ext.windows.create({
+    url: ext.runtime.getURL("popup.html"),
+    type: "popup", width: size.width, height: size.height, focused: true
+  });
+  if (win && typeof win.id === "number") {
+    mainWindowId = win.id;
+    try { await ext.storage.session.set({ mainWindowId: win.id }); } catch { /* bỏ qua */ }
+  }
+  clearErrorFlag();
+  return win;
+}
+
+function toggleMainPanel() {
+  const sidebar = ext.sidebarAction;
+  const method = sidebar && (sidebar.toggle || sidebar.open);
+  if (typeof method !== "function") return false;
+  try {
+    // Gọi đồng bộ trong handler bấm biểu tượng để giữ user gesture.
+    const result = method.call(sidebar);
+    if (result && typeof result.catch === "function") {
+      result.then(clearErrorFlag).catch(() => {
+        openMainWindow().catch(() =>
+          flagError("không mở được thanh bên, hãy thử lại"));
+      });
+    } else {
+      clearErrorFlag();
+    }
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+if (ext.action && ext.action.onClicked) {
+  ext.action.onClicked.addListener(() => {
+    if (!toggleMainPanel()) {
+      openMainWindow().catch(() => flagError("không mở được cửa sổ chính, hãy thử lại"));
+    }
+  });
+}
+if (ext.windows && ext.windows.onRemoved) {
+  ext.windows.onRemoved.addListener((windowId) => {
+    if (windowId === mainWindowId) {
+      mainWindowId = null;
+      ext.storage.session.remove("mainWindowId").catch(() => {});
+    }
+  });
+}
+// Quick Decode bấm "Mở ứng dụng": background mở/đưa cửa sổ chính lên trước
+// và mang nội dung qua handoff:current (TTL 2 phút, trang chính đọc xong xóa).
+if (ext.runtime && ext.runtime.onMessage) {
+  ext.runtime.onMessage.addListener((message, sender, sendResponse) => {
+    if (!message || message.type !== "open-main") return false;
+    openMainWindow(message.handoff || null)
+      .then(() => sendResponse({ ok: true }))
+      .catch(() => sendResponse({ ok: false }));
+    return true;
+  });
+}

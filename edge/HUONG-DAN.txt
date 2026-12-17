@@ -1,0 +1,76 @@
+DICOT & ENCOT 1.0.20 — BẢN EDGE
+Bấm biểu tượng addon mở giao diện chính thành thanh bên phải (side panel)
+trong Edge. Giao diện bong bóng chat đồng bộ Quick Decode, logo 58/85,
+kéo mép thanh bên để đổi bề rộng. Quick Decode sau chuột phải mở bong bóng
+chat nhỏ mặc định 560×720, kéo giãn được thì kết quả giãn theo, đóng bằng
+nút X hiện khi rê chuột vào kết quả hoặc phím Esc.
+Thanh bên Edge mặc định ở bên phải nên bản này không có biểu tượng
+"Đổi bên" như bản Firefox.
+
+CÀI THỬ TRÊN EDGE (Load unpacked)
+1. Giải nén DicotEncot-Edge-1.0.20.zip ra một thư mục, giữ nguyên thư mục đó
+   (xóa thư mục là addon mất). Trong thư mục giải nén phải thấy manifest.json
+   và thư mục icons.
+2. Mở Edge, gõ vào thanh địa chỉ: edge://extensions rồi bấm Enter.
+3. Bật "Developer mode" (Chế độ nhà phát triển) ở góc trang.
+   Nếu đang có Dicot & Encot bản cũ, gỡ bản cũ trước.
+4. Bấm "Load unpacked" (Tải tiện ích đã giải nén), chọn đúng thư mục vừa
+   giải nén ở bước 1 (thư mục chứa manifest.json).
+5. Thấy "Dicot & Encot 1.0.20" hiện trong danh sách là đã cài xong.
+6. Bấm biểu tượng mảnh ghép trên thanh công cụ, ghim Dicot & Encot nếu muốn
+   thấy biểu tượng. Bấm biểu tượng addon để mở thanh bên phải.
+
+LƯU Ý QUAN TRỌNG
+- Đây là bản cài thử bằng Developer mode, chưa gửi Edge Add-ons, chưa được duyệt.
+- Cần Edge bản mới (Chromium 114 trở lên) để có side panel.
+- Edge có thể nhắc tắt Developer mode; addon vẫn chạy khi còn thư mục ở bước 1.
+
+CÁCH DÙNG
+- Tô đen đoạn mã trên trang web > bấm chuột phải > "Dicot & Encot — Giải mã nhanh".
+  Quick Decode là bong bóng chat đơn giản: dropdown "Tự nhận diện", biểu tượng
+  ổ khóa mở để giải mã, ổ khóa đóng để mã hóa, kết quả pretty print có số
+  dòng và tô màu, thanh cuộn dọc/ngang mảnh bo tròn luôn hiện. Rê chuột vào kết quả sẽ hiện biểu tượng chép, tải file
+  (.xml/.json/.txt theo định dạng) và đóng; cũng đóng được bằng phím Esc.
+  Mọi vùng cuộn trong addon (kết quả Quick Decode, thanh bên chính, vùng nhập,
+  ô nội dung thứ hai) dùng cùng thanh cuộn mảnh bo tròn luôn hiện.
+- Nếu tự nhận diện sai, mã mơ hồ hoặc chưa nhận diện được: đổi dropdown "Loại mã",
+  addon giải mã lại ngay; hoặc chọn loại rồi bấm Decode. Decode luôn giải mã đoạn
+  mã gốc đã tô đen. Mã gốc không hiện trong cửa sổ này.
+- Bấm biểu tượng ổ khóa đóng để mã hóa kết quả đang hiện theo loại mã đang chọn. Sau đó bấm biểu tượng ổ khóa mở
+  để quay về kết quả giải mã của đoạn đã tô đen. JWT chỉ giải mã nên biểu tượng mã hóa bị khóa.
+- Bấm biểu tượng addon để mở giao diện chính thành thanh bên, bấm lại để
+  đóng: một hàng biểu tượng gồm dropdown
+  loại mã, ổ khóa mở Decode, ổ khóa đóng Encode, so sánh hash, lịch sử và
+  xóa sạch. Dán/gõ mã trực tiếp vào ô kết quả lớn rồi bấm biểu tượng ổ khóa,
+  kết quả thay thế tại chỗ, có số dòng và tô màu XML/JSON. Muốn Hash thì
+  chọn loại hash trong dropdown rồi bấm biểu tượng ổ khóa mở. Rê chuột vào
+  ô kết quả hiện biểu tượng Copy, Tải về (menu .xml/.json/.txt) và Định
+  dạng. Lịch sử mặc định tắt không lưu nội dung; chỉ khi bạn bật công tắc
+  trong panel Lịch sử mới lưu trên máy này.
+- Lịch sử mặc định tắt, addon không lưu nội dung; dữ liệu tạm chuột phải
+  chỉ giữ 2 phút. Bật lịch sử thì chỉ lưu trên máy này, có nút Xóa lịch sử.
+- Addon chỉ lấy vùng chọn trong trình duyệt, không lấy nội dung từ
+  Excel/Notepad/ứng dụng ngoài trình duyệt.
+- Hash có MD5, SHA-1, SHA-256, SHA-384, SHA-512. Hash là một chiều, không giải mã ngược lại được.
+- Mọi thứ chạy ngay trên máy, không gửi nội dung lên mạng.
+- Menu chuột phải không hiện trên các trang nội bộ của Edge như edge://extensions
+
+TÍNH NĂNG (giữ nguyên từ bản Chrome 1.0.3)
+- Tự nhận diện: mã rõ thì tự giải; mã mơ hồ (ví dụ 4141) addon hiện các khả năng kèm mức tin cậy để bạn chọn, không tự đoán. ROT13 luôn là khả năng thấp.
+- Có Base64URL; URL có hai lựa chọn: thành phần (một đoạn chữ) và toàn bộ link (giữ nguyên :// ? =).
+- So sánh hai nội dung: mở mục "So sánh hai nội dung bằng hash", nội dung 1 là ô nhập code, dán nội dung 2 rồi bấm So sánh. Mặc định SHA-256.
+- MD5 và SHA-1 yếu, không dùng cho bảo mật. Hash thường (kể cả SHA-256) không phải cách lưu mật khẩu.
+- JWT: addon chỉ đọc nội dung và kiểm tra định dạng, không xác minh chữ ký. Payload có thể chứa thông tin nhạy cảm, đừng chia sẻ token.
+- Nội dung quá lớn sẽ bị chặn kèm giới hạn cụ thể (ví dụ mã hóa Nhị phân tối đa 262.144 ký tự) để popup không treo.
+- Kết quả chuột phải chỉ giữ tạm 2 phút rồi tự xóa.
+- Chuỗi rỗng xử lý được: hash ra digest chuẩn, mã hóa/giải mã ra chuỗi rỗng và addon nói rõ.
+
+TÌM TRONG KẾT QUẢ (giao diện chính / thanh bên)
+- Thanh tìm kiếm luôn nằm ở đáy thanh bên. Bấm Ctrl+F (Cmd+F trên Mac)
+  để nhảy vào ô tìm, gõ chữ cần tìm: mọi chỗ khớp được tô sáng, số
+  kết quả hiện dạng 3/12.
+- Enter: kết quả tiếp theo. Shift+Enter: kết quả trước. Biểu tượng
+  mũi tên lên/xuống cũng vậy. Esc hoặc biểu tượng X: xóa tìm.
+- Tìm không phân biệt chữ hoa/thường. Ô tích "Tô sáng tất cả" mặc định
+  bật: mọi chỗ khớp được tô sáng. Bỏ tích thì chỉ tô chỗ đang chọn,
+  đếm và Enter/Shift+Enter vẫn như cũ.

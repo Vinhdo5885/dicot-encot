@@ -1,0 +1,449 @@
+"Test ID","Mục tiêu","Điều kiện thực hiện","Input","Expected Result","Actual Result","Status","Evidence","Severity","Ghi chú"
+"ENC-001","base64 round-trip Decode(Encode(input))=input","Node v24.22.1, codec.js của sản phẩm","Hello World","Hello World","Hello World","PASS","tests/qa-346.js","",""
+"ENC-002","base64 round-trip Decode(Encode(input))=input","Node v24.22.1, codec.js của sản phẩm","Dicot & Encot","Dicot & Encot","Dicot & Encot","PASS","tests/qa-346.js","",""
+"ENC-003","base64 round-trip Decode(Encode(input))=input","Node v24.22.1, codec.js của sản phẩm","Chrome Extension","Chrome Extension","Chrome Extension","PASS","tests/qa-346.js","",""
+"ENC-004","base64 round-trip Decode(Encode(input))=input","Node v24.22.1, codec.js của sản phẩm","Xin chào Việt Nam","Xin chào Việt Nam","Xin chào Việt Nam","PASS","tests/qa-346.js","",""
+"ENC-005","base64 round-trip Decode(Encode(input))=input","Node v24.22.1, codec.js của sản phẩm","Tiếng Việt có dấu: ă â ê ô ơ ư đ","Tiếng Việt có dấu: ă â ê ô ơ ư đ","Tiếng Việt có dấu: ă â ê ô ơ ư đ","PASS","tests/qa-346.js","",""
+"ENC-006","base64 round-trip Decode(Encode(input))=input","Node v24.22.1, codec.js của sản phẩm","Hôm nay, trời đẹp! Bạn khỏe không? (Rất tốt.)","Hôm nay, trời đẹp! Bạn khỏe không? (Rất tốt.)","Hôm nay, trời đẹp! Bạn khỏe không? (Rất tốt.)","PASS","tests/qa-346.js","",""
+"ENC-007","base64 round-trip Decode(Encode(input))=input","Node v24.22.1, codec.js của sản phẩm","😀 🚀 ❤️","😀 🚀 ❤️","😀 🚀 ❤️","PASS","tests/qa-346.js","",""
+"ENC-008","base64 round-trip Decode(Encode(input))=input","Node v24.22.1, codec.js của sản phẩm","中文测试","中文测试","中文测试","PASS","tests/qa-346.js","",""
+"ENC-009","base64 round-trip Decode(Encode(input))=input","Node v24.22.1, codec.js của sản phẩm","こんにちは","こんにちは","こんにちは","PASS","tests/qa-346.js","",""
+"ENC-010","base64 round-trip Decode(Encode(input))=input","Node v24.22.1, codec.js của sản phẩm","안녕하세요","안녕하세요","안녕하세요","PASS","tests/qa-346.js","",""
+"ENC-011","base64 round-trip Decode(Encode(input))=input","Node v24.22.1, codec.js của sản phẩm","é ớ à","é ớ à","é ớ à","PASS","tests/qa-346.js","",""
+"ENC-012","base64 round-trip Decode(Encode(input))=input","Node v24.22.1, codec.js của sản phẩm","< > & "" '","< > & "" '","< > & "" '","PASS","tests/qa-346.js","",""
+"ENC-013","base64 round-trip Decode(Encode(input))=input","Node v24.22.1, codec.js của sản phẩm","+ / = % ? # & =","+ / = % ? # & =","+ / = % ? # & =","PASS","tests/qa-346.js","",""
+"ENC-014","base64 round-trip Decode(Encode(input))=input","Node v24.22.1, codec.js của sản phẩm","dòng 1
+dòng 2	cột    nhiều   khoảng trắng","dòng 1
+dòng 2	cột    nhiều   khoảng trắng","dòng 1
+dòng 2	cột    nhiều   khoảng trắng","PASS","tests/qa-346.js","",""
+"ENC-015","base64 round-trip Decode(Encode(input))=input","Node v24.22.1, codec.js của sản phẩm","A","A","A","PASS","tests/qa-346.js","",""
+"ENC-016","base64 round-trip Decode(Encode(input))=input","Node v24.22.1, codec.js của sản phẩm","[dài 5000 ký tự, sha256=3df9e3895f638f2e] Tiếng Việt 🔐 0123456789 Tiếng Việt 🔐 0123456789 Tiếng Việt 🔐 0123456789 Tiếng Việt 🔐 0123456789 Tiếng Việt 🔐 012345…","[dài 5000 ký tự, sha256=3df9e3895f638f2e] Tiếng Việt 🔐 0123456789 Tiếng Việt 🔐 0123456789 Tiếng Việt 🔐 0123456789 Tiếng Việt 🔐 0123456789 Tiếng Việt 🔐 012345…","[dài 5000 ký tự, sha256=3df9e3895f638f2e] Tiếng Việt 🔐 0123456789 Tiếng Việt 🔐 0123456789 Tiếng Việt 🔐 0123456789 Tiếng Việt 🔐 0123456789 Tiếng Việt 🔐 012345…","PASS","tests/qa-346.js","",""
+"ENC-017","base64 chuỗi rỗng","Node v24.22.1, codec.js của sản phẩm","","","","PASS","tests/qa-346.js","","convert() chặn mọi input rỗng trước khi xét thuật toán"
+"ENC-018","url round-trip Decode(Encode(input))=input","Node v24.22.1, codec.js của sản phẩm","Hello World","Hello World","Hello World","PASS","tests/qa-346.js","",""
+"ENC-019","url round-trip Decode(Encode(input))=input","Node v24.22.1, codec.js của sản phẩm","Dicot & Encot","Dicot & Encot","Dicot & Encot","PASS","tests/qa-346.js","",""
+"ENC-020","url round-trip Decode(Encode(input))=input","Node v24.22.1, codec.js của sản phẩm","Chrome Extension","Chrome Extension","Chrome Extension","PASS","tests/qa-346.js","",""
+"ENC-021","url round-trip Decode(Encode(input))=input","Node v24.22.1, codec.js của sản phẩm","Xin chào Việt Nam","Xin chào Việt Nam","Xin chào Việt Nam","PASS","tests/qa-346.js","",""
+"ENC-022","url round-trip Decode(Encode(input))=input","Node v24.22.1, codec.js của sản phẩm","Tiếng Việt có dấu: ă â ê ô ơ ư đ","Tiếng Việt có dấu: ă â ê ô ơ ư đ","Tiếng Việt có dấu: ă â ê ô ơ ư đ","PASS","tests/qa-346.js","",""
+"ENC-023","url round-trip Decode(Encode(input))=input","Node v24.22.1, codec.js của sản phẩm","Hôm nay, trời đẹp! Bạn khỏe không? (Rất tốt.)","Hôm nay, trời đẹp! Bạn khỏe không? (Rất tốt.)","Hôm nay, trời đẹp! Bạn khỏe không? (Rất tốt.)","PASS","tests/qa-346.js","",""
+"ENC-024","url round-trip Decode(Encode(input))=input","Node v24.22.1, codec.js của sản phẩm","😀 🚀 ❤️","😀 🚀 ❤️","😀 🚀 ❤️","PASS","tests/qa-346.js","",""
+"ENC-025","url round-trip Decode(Encode(input))=input","Node v24.22.1, codec.js của sản phẩm","中文测试","中文测试","中文测试","PASS","tests/qa-346.js","",""
+"ENC-026","url round-trip Decode(Encode(input))=input","Node v24.22.1, codec.js của sản phẩm","こんにちは","こんにちは","こんにちは","PASS","tests/qa-346.js","",""
+"ENC-027","url round-trip Decode(Encode(input))=input","Node v24.22.1, codec.js của sản phẩm","안녕하세요","안녕하세요","안녕하세요","PASS","tests/qa-346.js","",""
+"ENC-028","url round-trip Decode(Encode(input))=input","Node v24.22.1, codec.js của sản phẩm","é ớ à","é ớ à","é ớ à","PASS","tests/qa-346.js","",""
+"ENC-029","url round-trip Decode(Encode(input))=input","Node v24.22.1, codec.js của sản phẩm","< > & "" '","< > & "" '","< > & "" '","PASS","tests/qa-346.js","",""
+"ENC-030","url round-trip Decode(Encode(input))=input","Node v24.22.1, codec.js của sản phẩm","+ / = % ? # & =","+ / = % ? # & =","+ / = % ? # & =","PASS","tests/qa-346.js","",""
+"ENC-031","url round-trip Decode(Encode(input))=input","Node v24.22.1, codec.js của sản phẩm","dòng 1
+dòng 2	cột    nhiều   khoảng trắng","dòng 1
+dòng 2	cột    nhiều   khoảng trắng","dòng 1
+dòng 2	cột    nhiều   khoảng trắng","PASS","tests/qa-346.js","",""
+"ENC-032","url round-trip Decode(Encode(input))=input","Node v24.22.1, codec.js của sản phẩm","A","A","A","PASS","tests/qa-346.js","",""
+"ENC-033","url round-trip Decode(Encode(input))=input","Node v24.22.1, codec.js của sản phẩm","[dài 5000 ký tự, sha256=3df9e3895f638f2e] Tiếng Việt 🔐 0123456789 Tiếng Việt 🔐 0123456789 Tiếng Việt 🔐 0123456789 Tiếng Việt 🔐 0123456789 Tiếng Việt 🔐 012345…","[dài 5000 ký tự, sha256=3df9e3895f638f2e] Tiếng Việt 🔐 0123456789 Tiếng Việt 🔐 0123456789 Tiếng Việt 🔐 0123456789 Tiếng Việt 🔐 0123456789 Tiếng Việt 🔐 012345…","[dài 5000 ký tự, sha256=3df9e3895f638f2e] Tiếng Việt 🔐 0123456789 Tiếng Việt 🔐 0123456789 Tiếng Việt 🔐 0123456789 Tiếng Việt 🔐 0123456789 Tiếng Việt 🔐 012345…","PASS","tests/qa-346.js","",""
+"ENC-034","url chuỗi rỗng","Node v24.22.1, codec.js của sản phẩm","","","","PASS","tests/qa-346.js","","convert() chặn mọi input rỗng trước khi xét thuật toán"
+"ENC-035","html round-trip Decode(Encode(input))=input","Node v24.22.1, codec.js của sản phẩm","Hello World","Hello World","Hello World","PASS","tests/qa-346.js","",""
+"ENC-036","html round-trip Decode(Encode(input))=input","Node v24.22.1, codec.js của sản phẩm","Dicot & Encot","Dicot & Encot","Dicot & Encot","PASS","tests/qa-346.js","",""
+"ENC-037","html round-trip Decode(Encode(input))=input","Node v24.22.1, codec.js của sản phẩm","Chrome Extension","Chrome Extension","Chrome Extension","PASS","tests/qa-346.js","",""
+"ENC-038","html round-trip Decode(Encode(input))=input","Node v24.22.1, codec.js của sản phẩm","Xin chào Việt Nam","Xin chào Việt Nam","Xin chào Việt Nam","PASS","tests/qa-346.js","",""
+"ENC-039","html round-trip Decode(Encode(input))=input","Node v24.22.1, codec.js của sản phẩm","Tiếng Việt có dấu: ă â ê ô ơ ư đ","Tiếng Việt có dấu: ă â ê ô ơ ư đ","Tiếng Việt có dấu: ă â ê ô ơ ư đ","PASS","tests/qa-346.js","",""
+"ENC-040","html round-trip Decode(Encode(input))=input","Node v24.22.1, codec.js của sản phẩm","Hôm nay, trời đẹp! Bạn khỏe không? (Rất tốt.)","Hôm nay, trời đẹp! Bạn khỏe không? (Rất tốt.)","Hôm nay, trời đẹp! Bạn khỏe không? (Rất tốt.)","PASS","tests/qa-346.js","",""
+"ENC-041","html round-trip Decode(Encode(input))=input","Node v24.22.1, codec.js của sản phẩm","😀 🚀 ❤️","😀 🚀 ❤️","😀 🚀 ❤️","PASS","tests/qa-346.js","",""
+"ENC-042","html round-trip Decode(Encode(input))=input","Node v24.22.1, codec.js của sản phẩm","中文测试","中文测试","中文测试","PASS","tests/qa-346.js","",""
+"ENC-043","html round-trip Decode(Encode(input))=input","Node v24.22.1, codec.js của sản phẩm","こんにちは","こんにちは","こんにちは","PASS","tests/qa-346.js","",""
+"ENC-044","html round-trip Decode(Encode(input))=input","Node v24.22.1, codec.js của sản phẩm","안녕하세요","안녕하세요","안녕하세요","PASS","tests/qa-346.js","",""
+"ENC-045","html round-trip Decode(Encode(input))=input","Node v24.22.1, codec.js của sản phẩm","é ớ à","é ớ à","é ớ à","PASS","tests/qa-346.js","",""
+"ENC-046","html round-trip Decode(Encode(input))=input","Node v24.22.1, codec.js của sản phẩm","< > & "" '","< > & "" '","< > & "" '","PASS","tests/qa-346.js","",""
+"ENC-047","html round-trip Decode(Encode(input))=input","Node v24.22.1, codec.js của sản phẩm","+ / = % ? # & =","+ / = % ? # & =","+ / = % ? # & =","PASS","tests/qa-346.js","",""
+"ENC-048","html round-trip Decode(Encode(input))=input","Node v24.22.1, codec.js của sản phẩm","dòng 1
+dòng 2	cột    nhiều   khoảng trắng","dòng 1
+dòng 2	cột    nhiều   khoảng trắng","dòng 1
+dòng 2	cột    nhiều   khoảng trắng","PASS","tests/qa-346.js","",""
+"ENC-049","html round-trip Decode(Encode(input))=input","Node v24.22.1, codec.js của sản phẩm","A","A","A","PASS","tests/qa-346.js","",""
+"ENC-050","html round-trip Decode(Encode(input))=input","Node v24.22.1, codec.js của sản phẩm","[dài 5000 ký tự, sha256=3df9e3895f638f2e] Tiếng Việt 🔐 0123456789 Tiếng Việt 🔐 0123456789 Tiếng Việt 🔐 0123456789 Tiếng Việt 🔐 0123456789 Tiếng Việt 🔐 012345…","[dài 5000 ký tự, sha256=3df9e3895f638f2e] Tiếng Việt 🔐 0123456789 Tiếng Việt 🔐 0123456789 Tiếng Việt 🔐 0123456789 Tiếng Việt 🔐 0123456789 Tiếng Việt 🔐 012345…","[dài 5000 ký tự, sha256=3df9e3895f638f2e] Tiếng Việt 🔐 0123456789 Tiếng Việt 🔐 0123456789 Tiếng Việt 🔐 0123456789 Tiếng Việt 🔐 0123456789 Tiếng Việt 🔐 012345…","PASS","tests/qa-346.js","",""
+"ENC-051","html chuỗi rỗng","Node v24.22.1, codec.js của sản phẩm","","","","PASS","tests/qa-346.js","","convert() chặn mọi input rỗng trước khi xét thuật toán"
+"ENC-052","unicode round-trip Decode(Encode(input))=input","Node v24.22.1, codec.js của sản phẩm","Hello World","Hello World","Hello World","PASS","tests/qa-346.js","",""
+"ENC-053","unicode round-trip Decode(Encode(input))=input","Node v24.22.1, codec.js của sản phẩm","Dicot & Encot","Dicot & Encot","Dicot & Encot","PASS","tests/qa-346.js","",""
+"ENC-054","unicode round-trip Decode(Encode(input))=input","Node v24.22.1, codec.js của sản phẩm","Chrome Extension","Chrome Extension","Chrome Extension","PASS","tests/qa-346.js","",""
+"ENC-055","unicode round-trip Decode(Encode(input))=input","Node v24.22.1, codec.js của sản phẩm","Xin chào Việt Nam","Xin chào Việt Nam","Xin chào Việt Nam","PASS","tests/qa-346.js","",""
+"ENC-056","unicode round-trip Decode(Encode(input))=input","Node v24.22.1, codec.js của sản phẩm","Tiếng Việt có dấu: ă â ê ô ơ ư đ","Tiếng Việt có dấu: ă â ê ô ơ ư đ","Tiếng Việt có dấu: ă â ê ô ơ ư đ","PASS","tests/qa-346.js","",""
+"ENC-057","unicode round-trip Decode(Encode(input))=input","Node v24.22.1, codec.js của sản phẩm","Hôm nay, trời đẹp! Bạn khỏe không? (Rất tốt.)","Hôm nay, trời đẹp! Bạn khỏe không? (Rất tốt.)","Hôm nay, trời đẹp! Bạn khỏe không? (Rất tốt.)","PASS","tests/qa-346.js","",""
+"ENC-058","unicode round-trip Decode(Encode(input))=input","Node v24.22.1, codec.js của sản phẩm","😀 🚀 ❤️","😀 🚀 ❤️","😀 🚀 ❤️","PASS","tests/qa-346.js","",""
+"ENC-059","unicode round-trip Decode(Encode(input))=input","Node v24.22.1, codec.js của sản phẩm","中文测试","中文测试","中文测试","PASS","tests/qa-346.js","",""
+"ENC-060","unicode round-trip Decode(Encode(input))=input","Node v24.22.1, codec.js của sản phẩm","こんにちは","こんにちは","こんにちは","PASS","tests/qa-346.js","",""
+"ENC-061","unicode round-trip Decode(Encode(input))=input","Node v24.22.1, codec.js của sản phẩm","안녕하세요","안녕하세요","안녕하세요","PASS","tests/qa-346.js","",""
+"ENC-062","unicode round-trip Decode(Encode(input))=input","Node v24.22.1, codec.js của sản phẩm","é ớ à","é ớ à","é ớ à","PASS","tests/qa-346.js","",""
+"ENC-063","unicode round-trip Decode(Encode(input))=input","Node v24.22.1, codec.js của sản phẩm","< > & "" '","< > & "" '","< > & "" '","PASS","tests/qa-346.js","",""
+"ENC-064","unicode round-trip Decode(Encode(input))=input","Node v24.22.1, codec.js của sản phẩm","+ / = % ? # & =","+ / = % ? # & =","+ / = % ? # & =","PASS","tests/qa-346.js","",""
+"ENC-065","unicode round-trip Decode(Encode(input))=input","Node v24.22.1, codec.js của sản phẩm","dòng 1
+dòng 2	cột    nhiều   khoảng trắng","dòng 1
+dòng 2	cột    nhiều   khoảng trắng","dòng 1
+dòng 2	cột    nhiều   khoảng trắng","PASS","tests/qa-346.js","",""
+"ENC-066","unicode round-trip Decode(Encode(input))=input","Node v24.22.1, codec.js của sản phẩm","A","A","A","PASS","tests/qa-346.js","",""
+"ENC-067","unicode round-trip Decode(Encode(input))=input","Node v24.22.1, codec.js của sản phẩm","[dài 5000 ký tự, sha256=3df9e3895f638f2e] Tiếng Việt 🔐 0123456789 Tiếng Việt 🔐 0123456789 Tiếng Việt 🔐 0123456789 Tiếng Việt 🔐 0123456789 Tiếng Việt 🔐 012345…","[dài 5000 ký tự, sha256=3df9e3895f638f2e] Tiếng Việt 🔐 0123456789 Tiếng Việt 🔐 0123456789 Tiếng Việt 🔐 0123456789 Tiếng Việt 🔐 0123456789 Tiếng Việt 🔐 012345…","[dài 5000 ký tự, sha256=3df9e3895f638f2e] Tiếng Việt 🔐 0123456789 Tiếng Việt 🔐 0123456789 Tiếng Việt 🔐 0123456789 Tiếng Việt 🔐 0123456789 Tiếng Việt 🔐 012345…","PASS","tests/qa-346.js","",""
+"ENC-068","unicode chuỗi rỗng","Node v24.22.1, codec.js của sản phẩm","","","","PASS","tests/qa-346.js","","convert() chặn mọi input rỗng trước khi xét thuật toán"
+"ENC-069","hex round-trip Decode(Encode(input))=input","Node v24.22.1, codec.js của sản phẩm","Hello World","Hello World","Hello World","PASS","tests/qa-346.js","",""
+"ENC-070","hex round-trip Decode(Encode(input))=input","Node v24.22.1, codec.js của sản phẩm","Dicot & Encot","Dicot & Encot","Dicot & Encot","PASS","tests/qa-346.js","",""
+"ENC-071","hex round-trip Decode(Encode(input))=input","Node v24.22.1, codec.js của sản phẩm","Chrome Extension","Chrome Extension","Chrome Extension","PASS","tests/qa-346.js","",""
+"ENC-072","hex round-trip Decode(Encode(input))=input","Node v24.22.1, codec.js của sản phẩm","Xin chào Việt Nam","Xin chào Việt Nam","Xin chào Việt Nam","PASS","tests/qa-346.js","",""
+"ENC-073","hex round-trip Decode(Encode(input))=input","Node v24.22.1, codec.js của sản phẩm","Tiếng Việt có dấu: ă â ê ô ơ ư đ","Tiếng Việt có dấu: ă â ê ô ơ ư đ","Tiếng Việt có dấu: ă â ê ô ơ ư đ","PASS","tests/qa-346.js","",""
+"ENC-074","hex round-trip Decode(Encode(input))=input","Node v24.22.1, codec.js của sản phẩm","Hôm nay, trời đẹp! Bạn khỏe không? (Rất tốt.)","Hôm nay, trời đẹp! Bạn khỏe không? (Rất tốt.)","Hôm nay, trời đẹp! Bạn khỏe không? (Rất tốt.)","PASS","tests/qa-346.js","",""
+"ENC-075","hex round-trip Decode(Encode(input))=input","Node v24.22.1, codec.js của sản phẩm","😀 🚀 ❤️","😀 🚀 ❤️","😀 🚀 ❤️","PASS","tests/qa-346.js","",""
+"ENC-076","hex round-trip Decode(Encode(input))=input","Node v24.22.1, codec.js của sản phẩm","中文测试","中文测试","中文测试","PASS","tests/qa-346.js","",""
+"ENC-077","hex round-trip Decode(Encode(input))=input","Node v24.22.1, codec.js của sản phẩm","こんにちは","こんにちは","こんにちは","PASS","tests/qa-346.js","",""
+"ENC-078","hex round-trip Decode(Encode(input))=input","Node v24.22.1, codec.js của sản phẩm","안녕하세요","안녕하세요","안녕하세요","PASS","tests/qa-346.js","",""
+"ENC-079","hex round-trip Decode(Encode(input))=input","Node v24.22.1, codec.js của sản phẩm","é ớ à","é ớ à","é ớ à","PASS","tests/qa-346.js","",""
+"ENC-080","hex round-trip Decode(Encode(input))=input","Node v24.22.1, codec.js của sản phẩm","< > & "" '","< > & "" '","< > & "" '","PASS","tests/qa-346.js","",""
+"ENC-081","hex round-trip Decode(Encode(input))=input","Node v24.22.1, codec.js của sản phẩm","+ / = % ? # & =","+ / = % ? # & =","+ / = % ? # & =","PASS","tests/qa-346.js","",""
+"ENC-082","hex round-trip Decode(Encode(input))=input","Node v24.22.1, codec.js của sản phẩm","dòng 1
+dòng 2	cột    nhiều   khoảng trắng","dòng 1
+dòng 2	cột    nhiều   khoảng trắng","dòng 1
+dòng 2	cột    nhiều   khoảng trắng","PASS","tests/qa-346.js","",""
+"ENC-083","hex round-trip Decode(Encode(input))=input","Node v24.22.1, codec.js của sản phẩm","A","A","A","PASS","tests/qa-346.js","",""
+"ENC-084","hex round-trip Decode(Encode(input))=input","Node v24.22.1, codec.js của sản phẩm","[dài 5000 ký tự, sha256=3df9e3895f638f2e] Tiếng Việt 🔐 0123456789 Tiếng Việt 🔐 0123456789 Tiếng Việt 🔐 0123456789 Tiếng Việt 🔐 0123456789 Tiếng Việt 🔐 012345…","[dài 5000 ký tự, sha256=3df9e3895f638f2e] Tiếng Việt 🔐 0123456789 Tiếng Việt 🔐 0123456789 Tiếng Việt 🔐 0123456789 Tiếng Việt 🔐 0123456789 Tiếng Việt 🔐 012345…","[dài 5000 ký tự, sha256=3df9e3895f638f2e] Tiếng Việt 🔐 0123456789 Tiếng Việt 🔐 0123456789 Tiếng Việt 🔐 0123456789 Tiếng Việt 🔐 0123456789 Tiếng Việt 🔐 012345…","PASS","tests/qa-346.js","",""
+"ENC-085","hex chuỗi rỗng","Node v24.22.1, codec.js của sản phẩm","","","","PASS","tests/qa-346.js","","convert() chặn mọi input rỗng trước khi xét thuật toán"
+"ENC-086","binary round-trip Decode(Encode(input))=input","Node v24.22.1, codec.js của sản phẩm","Hello World","Hello World","Hello World","PASS","tests/qa-346.js","",""
+"ENC-087","binary round-trip Decode(Encode(input))=input","Node v24.22.1, codec.js của sản phẩm","Dicot & Encot","Dicot & Encot","Dicot & Encot","PASS","tests/qa-346.js","",""
+"ENC-088","binary round-trip Decode(Encode(input))=input","Node v24.22.1, codec.js của sản phẩm","Chrome Extension","Chrome Extension","Chrome Extension","PASS","tests/qa-346.js","",""
+"ENC-089","binary round-trip Decode(Encode(input))=input","Node v24.22.1, codec.js của sản phẩm","Xin chào Việt Nam","Xin chào Việt Nam","Xin chào Việt Nam","PASS","tests/qa-346.js","",""
+"ENC-090","binary round-trip Decode(Encode(input))=input","Node v24.22.1, codec.js của sản phẩm","Tiếng Việt có dấu: ă â ê ô ơ ư đ","Tiếng Việt có dấu: ă â ê ô ơ ư đ","Tiếng Việt có dấu: ă â ê ô ơ ư đ","PASS","tests/qa-346.js","",""
+"ENC-091","binary round-trip Decode(Encode(input))=input","Node v24.22.1, codec.js của sản phẩm","Hôm nay, trời đẹp! Bạn khỏe không? (Rất tốt.)","Hôm nay, trời đẹp! Bạn khỏe không? (Rất tốt.)","Hôm nay, trời đẹp! Bạn khỏe không? (Rất tốt.)","PASS","tests/qa-346.js","",""
+"ENC-092","binary round-trip Decode(Encode(input))=input","Node v24.22.1, codec.js của sản phẩm","😀 🚀 ❤️","😀 🚀 ❤️","😀 🚀 ❤️","PASS","tests/qa-346.js","",""
+"ENC-093","binary round-trip Decode(Encode(input))=input","Node v24.22.1, codec.js của sản phẩm","中文测试","中文测试","中文测试","PASS","tests/qa-346.js","",""
+"ENC-094","binary round-trip Decode(Encode(input))=input","Node v24.22.1, codec.js của sản phẩm","こんにちは","こんにちは","こんにちは","PASS","tests/qa-346.js","",""
+"ENC-095","binary round-trip Decode(Encode(input))=input","Node v24.22.1, codec.js của sản phẩm","안녕하세요","안녕하세요","안녕하세요","PASS","tests/qa-346.js","",""
+"ENC-096","binary round-trip Decode(Encode(input))=input","Node v24.22.1, codec.js của sản phẩm","é ớ à","é ớ à","é ớ à","PASS","tests/qa-346.js","",""
+"ENC-097","binary round-trip Decode(Encode(input))=input","Node v24.22.1, codec.js của sản phẩm","< > & "" '","< > & "" '","< > & "" '","PASS","tests/qa-346.js","",""
+"ENC-098","binary round-trip Decode(Encode(input))=input","Node v24.22.1, codec.js của sản phẩm","+ / = % ? # & =","+ / = % ? # & =","+ / = % ? # & =","PASS","tests/qa-346.js","",""
+"ENC-099","binary round-trip Decode(Encode(input))=input","Node v24.22.1, codec.js của sản phẩm","dòng 1
+dòng 2	cột    nhiều   khoảng trắng","dòng 1
+dòng 2	cột    nhiều   khoảng trắng","dòng 1
+dòng 2	cột    nhiều   khoảng trắng","PASS","tests/qa-346.js","",""
+"ENC-100","binary round-trip Decode(Encode(input))=input","Node v24.22.1, codec.js của sản phẩm","A","A","A","PASS","tests/qa-346.js","",""
+"ENC-101","binary round-trip Decode(Encode(input))=input","Node v24.22.1, codec.js của sản phẩm","[dài 5000 ký tự, sha256=3df9e3895f638f2e] Tiếng Việt 🔐 0123456789 Tiếng Việt 🔐 0123456789 Tiếng Việt 🔐 0123456789 Tiếng Việt 🔐 0123456789 Tiếng Việt 🔐 012345…","[dài 5000 ký tự, sha256=3df9e3895f638f2e] Tiếng Việt 🔐 0123456789 Tiếng Việt 🔐 0123456789 Tiếng Việt 🔐 0123456789 Tiếng Việt 🔐 0123456789 Tiếng Việt 🔐 012345…","[dài 5000 ký tự, sha256=3df9e3895f638f2e] Tiếng Việt 🔐 0123456789 Tiếng Việt 🔐 0123456789 Tiếng Việt 🔐 0123456789 Tiếng Việt 🔐 0123456789 Tiếng Việt 🔐 012345…","PASS","tests/qa-346.js","",""
+"ENC-102","binary chuỗi rỗng","Node v24.22.1, codec.js của sản phẩm","","","","PASS","tests/qa-346.js","","convert() chặn mọi input rỗng trước khi xét thuật toán"
+"ENC-103","base32 round-trip Decode(Encode(input))=input","Node v24.22.1, codec.js của sản phẩm","Hello World","Hello World","Hello World","PASS","tests/qa-346.js","",""
+"ENC-104","base32 round-trip Decode(Encode(input))=input","Node v24.22.1, codec.js của sản phẩm","Dicot & Encot","Dicot & Encot","Dicot & Encot","PASS","tests/qa-346.js","",""
+"ENC-105","base32 round-trip Decode(Encode(input))=input","Node v24.22.1, codec.js của sản phẩm","Chrome Extension","Chrome Extension","Chrome Extension","PASS","tests/qa-346.js","",""
+"ENC-106","base32 round-trip Decode(Encode(input))=input","Node v24.22.1, codec.js của sản phẩm","Xin chào Việt Nam","Xin chào Việt Nam","Xin chào Việt Nam","PASS","tests/qa-346.js","",""
+"ENC-107","base32 round-trip Decode(Encode(input))=input","Node v24.22.1, codec.js của sản phẩm","Tiếng Việt có dấu: ă â ê ô ơ ư đ","Tiếng Việt có dấu: ă â ê ô ơ ư đ","Tiếng Việt có dấu: ă â ê ô ơ ư đ","PASS","tests/qa-346.js","",""
+"ENC-108","base32 round-trip Decode(Encode(input))=input","Node v24.22.1, codec.js của sản phẩm","Hôm nay, trời đẹp! Bạn khỏe không? (Rất tốt.)","Hôm nay, trời đẹp! Bạn khỏe không? (Rất tốt.)","Hôm nay, trời đẹp! Bạn khỏe không? (Rất tốt.)","PASS","tests/qa-346.js","",""
+"ENC-109","base32 round-trip Decode(Encode(input))=input","Node v24.22.1, codec.js của sản phẩm","😀 🚀 ❤️","😀 🚀 ❤️","😀 🚀 ❤️","PASS","tests/qa-346.js","",""
+"ENC-110","base32 round-trip Decode(Encode(input))=input","Node v24.22.1, codec.js của sản phẩm","中文测试","中文测试","中文测试","PASS","tests/qa-346.js","",""
+"ENC-111","base32 round-trip Decode(Encode(input))=input","Node v24.22.1, codec.js của sản phẩm","こんにちは","こんにちは","こんにちは","PASS","tests/qa-346.js","",""
+"ENC-112","base32 round-trip Decode(Encode(input))=input","Node v24.22.1, codec.js của sản phẩm","안녕하세요","안녕하세요","안녕하세요","PASS","tests/qa-346.js","",""
+"ENC-113","base32 round-trip Decode(Encode(input))=input","Node v24.22.1, codec.js của sản phẩm","é ớ à","é ớ à","é ớ à","PASS","tests/qa-346.js","",""
+"ENC-114","base32 round-trip Decode(Encode(input))=input","Node v24.22.1, codec.js của sản phẩm","< > & "" '","< > & "" '","< > & "" '","PASS","tests/qa-346.js","",""
+"ENC-115","base32 round-trip Decode(Encode(input))=input","Node v24.22.1, codec.js của sản phẩm","+ / = % ? # & =","+ / = % ? # & =","+ / = % ? # & =","PASS","tests/qa-346.js","",""
+"ENC-116","base32 round-trip Decode(Encode(input))=input","Node v24.22.1, codec.js của sản phẩm","dòng 1
+dòng 2	cột    nhiều   khoảng trắng","dòng 1
+dòng 2	cột    nhiều   khoảng trắng","dòng 1
+dòng 2	cột    nhiều   khoảng trắng","PASS","tests/qa-346.js","",""
+"ENC-117","base32 round-trip Decode(Encode(input))=input","Node v24.22.1, codec.js của sản phẩm","A","A","A","PASS","tests/qa-346.js","",""
+"ENC-118","base32 round-trip Decode(Encode(input))=input","Node v24.22.1, codec.js của sản phẩm","[dài 5000 ký tự, sha256=3df9e3895f638f2e] Tiếng Việt 🔐 0123456789 Tiếng Việt 🔐 0123456789 Tiếng Việt 🔐 0123456789 Tiếng Việt 🔐 0123456789 Tiếng Việt 🔐 012345…","[dài 5000 ký tự, sha256=3df9e3895f638f2e] Tiếng Việt 🔐 0123456789 Tiếng Việt 🔐 0123456789 Tiếng Việt 🔐 0123456789 Tiếng Việt 🔐 0123456789 Tiếng Việt 🔐 012345…","[dài 5000 ký tự, sha256=3df9e3895f638f2e] Tiếng Việt 🔐 0123456789 Tiếng Việt 🔐 0123456789 Tiếng Việt 🔐 0123456789 Tiếng Việt 🔐 0123456789 Tiếng Việt 🔐 012345…","PASS","tests/qa-346.js","",""
+"ENC-119","base32 chuỗi rỗng","Node v24.22.1, codec.js của sản phẩm","","","","PASS","tests/qa-346.js","","convert() chặn mọi input rỗng trước khi xét thuật toán"
+"ENC-120","rot13 round-trip Decode(Encode(input))=input","Node v24.22.1, codec.js của sản phẩm","Hello World","Hello World","Hello World","PASS","tests/qa-346.js","",""
+"ENC-121","rot13 round-trip Decode(Encode(input))=input","Node v24.22.1, codec.js của sản phẩm","Dicot & Encot","Dicot & Encot","Dicot & Encot","PASS","tests/qa-346.js","",""
+"ENC-122","rot13 round-trip Decode(Encode(input))=input","Node v24.22.1, codec.js của sản phẩm","Chrome Extension","Chrome Extension","Chrome Extension","PASS","tests/qa-346.js","",""
+"ENC-123","rot13 round-trip Decode(Encode(input))=input","Node v24.22.1, codec.js của sản phẩm","Xin chào Việt Nam","Xin chào Việt Nam","Xin chào Việt Nam","PASS","tests/qa-346.js","",""
+"ENC-124","rot13 round-trip Decode(Encode(input))=input","Node v24.22.1, codec.js của sản phẩm","Tiếng Việt có dấu: ă â ê ô ơ ư đ","Tiếng Việt có dấu: ă â ê ô ơ ư đ","Tiếng Việt có dấu: ă â ê ô ơ ư đ","PASS","tests/qa-346.js","",""
+"ENC-125","rot13 round-trip Decode(Encode(input))=input","Node v24.22.1, codec.js của sản phẩm","Hôm nay, trời đẹp! Bạn khỏe không? (Rất tốt.)","Hôm nay, trời đẹp! Bạn khỏe không? (Rất tốt.)","Hôm nay, trời đẹp! Bạn khỏe không? (Rất tốt.)","PASS","tests/qa-346.js","",""
+"ENC-126","rot13 round-trip Decode(Encode(input))=input","Node v24.22.1, codec.js của sản phẩm","😀 🚀 ❤️","😀 🚀 ❤️","😀 🚀 ❤️","PASS","tests/qa-346.js","",""
+"ENC-127","rot13 round-trip Decode(Encode(input))=input","Node v24.22.1, codec.js của sản phẩm","中文测试","中文测试","中文测试","PASS","tests/qa-346.js","",""
+"ENC-128","rot13 round-trip Decode(Encode(input))=input","Node v24.22.1, codec.js của sản phẩm","こんにちは","こんにちは","こんにちは","PASS","tests/qa-346.js","",""
+"ENC-129","rot13 round-trip Decode(Encode(input))=input","Node v24.22.1, codec.js của sản phẩm","안녕하세요","안녕하세요","안녕하세요","PASS","tests/qa-346.js","",""
+"ENC-130","rot13 round-trip Decode(Encode(input))=input","Node v24.22.1, codec.js của sản phẩm","é ớ à","é ớ à","é ớ à","PASS","tests/qa-346.js","",""
+"ENC-131","rot13 round-trip Decode(Encode(input))=input","Node v24.22.1, codec.js của sản phẩm","< > & "" '","< > & "" '","< > & "" '","PASS","tests/qa-346.js","",""
+"ENC-132","rot13 round-trip Decode(Encode(input))=input","Node v24.22.1, codec.js của sản phẩm","+ / = % ? # & =","+ / = % ? # & =","+ / = % ? # & =","PASS","tests/qa-346.js","",""
+"ENC-133","rot13 round-trip Decode(Encode(input))=input","Node v24.22.1, codec.js của sản phẩm","dòng 1
+dòng 2	cột    nhiều   khoảng trắng","dòng 1
+dòng 2	cột    nhiều   khoảng trắng","dòng 1
+dòng 2	cột    nhiều   khoảng trắng","PASS","tests/qa-346.js","",""
+"ENC-134","rot13 round-trip Decode(Encode(input))=input","Node v24.22.1, codec.js của sản phẩm","A","A","A","PASS","tests/qa-346.js","",""
+"ENC-135","rot13 round-trip Decode(Encode(input))=input","Node v24.22.1, codec.js của sản phẩm","[dài 5000 ký tự, sha256=3df9e3895f638f2e] Tiếng Việt 🔐 0123456789 Tiếng Việt 🔐 0123456789 Tiếng Việt 🔐 0123456789 Tiếng Việt 🔐 0123456789 Tiếng Việt 🔐 012345…","[dài 5000 ký tự, sha256=3df9e3895f638f2e] Tiếng Việt 🔐 0123456789 Tiếng Việt 🔐 0123456789 Tiếng Việt 🔐 0123456789 Tiếng Việt 🔐 0123456789 Tiếng Việt 🔐 012345…","[dài 5000 ký tự, sha256=3df9e3895f638f2e] Tiếng Việt 🔐 0123456789 Tiếng Việt 🔐 0123456789 Tiếng Việt 🔐 0123456789 Tiếng Việt 🔐 0123456789 Tiếng Việt 🔐 012345…","PASS","tests/qa-346.js","",""
+"ENC-136","rot13 chuỗi rỗng","Node v24.22.1, codec.js của sản phẩm","","","","PASS","tests/qa-346.js","","convert() chặn mọi input rỗng trước khi xét thuật toán"
+"ENC-137","Base64 đối chiếu Node Buffer","Node v24.22.1, codec.js của sản phẩm","Hello World","SGVsbG8gV29ybGQ=","SGVsbG8gV29ybGQ=","PASS","tests/qa-346.js","",""
+"ENC-138","Hex đối chiếu Node Buffer","Node v24.22.1, codec.js của sản phẩm","Hello World","48656C6C6F20576F726C64","48656C6C6F20576F726C64","PASS","tests/qa-346.js","",""
+"ENC-139","Binary đối chiếu Node Buffer","Node v24.22.1, codec.js của sản phẩm","Hello World","01001000 01100101 01101100 01101100 01101111 00100000 01010111 01101111 01110010 01101100 01100100","01001000 01100101 01101100 01101100 01101111 00100000 01010111 01101111 01110010 01101100 01100100","PASS","tests/qa-346.js","",""
+"ENC-140","URL đối chiếu encodeURIComponent chuẩn","Node v24.22.1, codec.js của sản phẩm","Hello World","Hello%20World","Hello%20World","PASS","tests/qa-346.js","","Addon dùng chính API chuẩn này; đây là đối chiếu API, không phải cài đặt độc lập thứ hai"
+"ENC-141","Base64 đối chiếu Node Buffer","Node v24.22.1, codec.js của sản phẩm","Xin chào Việt Nam","WGluIGNow6BvIFZp4buHdCBOYW0=","WGluIGNow6BvIFZp4buHdCBOYW0=","PASS","tests/qa-346.js","",""
+"ENC-142","Hex đối chiếu Node Buffer","Node v24.22.1, codec.js của sản phẩm","Xin chào Việt Nam","58696E206368C3A06F205669E1BB8774204E616D","58696E206368C3A06F205669E1BB8774204E616D","PASS","tests/qa-346.js","",""
+"ENC-143","Binary đối chiếu Node Buffer","Node v24.22.1, codec.js của sản phẩm","Xin chào Việt Nam","01011000 01101001 01101110 00100000 01100011 01101000 11000011 10100000 01101111 00100000 01010110 01101001 11100001 10111011 10000111 01110100 00100000 01001110 01100001 01101101","01011000 01101001 01101110 00100000 01100011 01101000 11000011 10100000 01101111 00100000 01010110 01101001 11100001 10111011 10000111 01110100 00100000 01001110 01100001 01101101","PASS","tests/qa-346.js","",""
+"ENC-144","URL đối chiếu encodeURIComponent chuẩn","Node v24.22.1, codec.js của sản phẩm","Xin chào Việt Nam","Xin%20ch%C3%A0o%20Vi%E1%BB%87t%20Nam","Xin%20ch%C3%A0o%20Vi%E1%BB%87t%20Nam","PASS","tests/qa-346.js","","Addon dùng chính API chuẩn này; đây là đối chiếu API, không phải cài đặt độc lập thứ hai"
+"ENC-145","Base64 đối chiếu Node Buffer","Node v24.22.1, codec.js của sản phẩm","😀🚀","8J+YgPCfmoA=","8J+YgPCfmoA=","PASS","tests/qa-346.js","",""
+"ENC-146","Hex đối chiếu Node Buffer","Node v24.22.1, codec.js của sản phẩm","😀🚀","F09F9880F09F9A80","F09F9880F09F9A80","PASS","tests/qa-346.js","",""
+"ENC-147","Binary đối chiếu Node Buffer","Node v24.22.1, codec.js của sản phẩm","😀🚀","11110000 10011111 10011000 10000000 11110000 10011111 10011010 10000000","11110000 10011111 10011000 10000000 11110000 10011111 10011010 10000000","PASS","tests/qa-346.js","",""
+"ENC-148","URL đối chiếu encodeURIComponent chuẩn","Node v24.22.1, codec.js của sản phẩm","😀🚀","%F0%9F%98%80%F0%9F%9A%80","%F0%9F%98%80%F0%9F%9A%80","PASS","tests/qa-346.js","","Addon dùng chính API chuẩn này; đây là đối chiếu API, không phải cài đặt độc lập thứ hai"
+"ENC-149","Base64 đối chiếu Node Buffer","Node v24.22.1, codec.js của sản phẩm","a+b/c=?","YStiL2M9Pw==","YStiL2M9Pw==","PASS","tests/qa-346.js","",""
+"ENC-150","Hex đối chiếu Node Buffer","Node v24.22.1, codec.js của sản phẩm","a+b/c=?","612B622F633D3F","612B622F633D3F","PASS","tests/qa-346.js","",""
+"ENC-151","Binary đối chiếu Node Buffer","Node v24.22.1, codec.js của sản phẩm","a+b/c=?","01100001 00101011 01100010 00101111 01100011 00111101 00111111","01100001 00101011 01100010 00101111 01100011 00111101 00111111","PASS","tests/qa-346.js","",""
+"ENC-152","URL đối chiếu encodeURIComponent chuẩn","Node v24.22.1, codec.js của sản phẩm","a+b/c=?","a%2Bb%2Fc%3D%3F","a%2Bb%2Fc%3D%3F","PASS","tests/qa-346.js","","Addon dùng chính API chuẩn này; đây là đối chiếu API, không phải cài đặt độc lập thứ hai"
+"ENC-153","Base32 test vector RFC 4648","Node v24.22.1, codec.js của sản phẩm","f","MY======","MY======","PASS","tests/qa-346.js","",""
+"DEC-001","Base32 giải test vector RFC 4648","Node v24.22.1, codec.js của sản phẩm","MY======","f","f","PASS","tests/qa-346.js","",""
+"ENC-154","Base32 test vector RFC 4648","Node v24.22.1, codec.js của sản phẩm","fo","MZXQ====","MZXQ====","PASS","tests/qa-346.js","",""
+"DEC-002","Base32 giải test vector RFC 4648","Node v24.22.1, codec.js của sản phẩm","MZXQ====","fo","fo","PASS","tests/qa-346.js","",""
+"ENC-155","Base32 test vector RFC 4648","Node v24.22.1, codec.js của sản phẩm","foo","MZXW6===","MZXW6===","PASS","tests/qa-346.js","",""
+"DEC-003","Base32 giải test vector RFC 4648","Node v24.22.1, codec.js của sản phẩm","MZXW6===","foo","foo","PASS","tests/qa-346.js","",""
+"ENC-156","Base32 test vector RFC 4648","Node v24.22.1, codec.js của sản phẩm","foob","MZXW6YQ=","MZXW6YQ=","PASS","tests/qa-346.js","",""
+"DEC-004","Base32 giải test vector RFC 4648","Node v24.22.1, codec.js của sản phẩm","MZXW6YQ=","foob","foob","PASS","tests/qa-346.js","",""
+"ENC-157","Base32 test vector RFC 4648","Node v24.22.1, codec.js của sản phẩm","fooba","MZXW6YTB","MZXW6YTB","PASS","tests/qa-346.js","",""
+"DEC-005","Base32 giải test vector RFC 4648","Node v24.22.1, codec.js của sản phẩm","MZXW6YTB","fooba","fooba","PASS","tests/qa-346.js","",""
+"ENC-158","Base32 test vector RFC 4648","Node v24.22.1, codec.js của sản phẩm","foobar","MZXW6YTBOI======","MZXW6YTBOI======","PASS","tests/qa-346.js","",""
+"DEC-006","Base32 giải test vector RFC 4648","Node v24.22.1, codec.js của sản phẩm","MZXW6YTBOI======","foobar","foobar","PASS","tests/qa-346.js","",""
+"ENC-159","HTML vector thủ công","Node v24.22.1, codec.js của sản phẩm","<a & 'é'>","&lt;a &amp; &#39;&#233;&#39;&gt;","&lt;a &amp; &#39;&#233;&#39;&gt;","PASS","tests/qa-346.js","",""
+"ENC-160","Unicode vector thủ công","Node v24.22.1, codec.js của sản phẩm","Aé😀","\u0041\u00E9\u{1F600}","\u0041\u00E9\u{1F600}","PASS","tests/qa-346.js","",""
+"ENC-161","ROT13 vector chuẩn","Node v24.22.1, codec.js của sản phẩm","Hello, World! 123","Uryyb, Jbeyq! 123","Uryyb, Jbeyq! 123","PASS","tests/qa-346.js","",""
+"DEC-007","Base64 có padding","Node v24.22.1, codec.js của sản phẩm","SGVsbG8=","Hello","Hello","PASS","tests/qa-346.js","",""
+"DEC-008","Base64 không padding","Node v24.22.1, codec.js của sản phẩm","SGVsbG8","Hello","Hello","PASS","tests/qa-346.js","",""
+"DEC-009","Base64URL -_ không padding","Node v24.22.1, codec.js của sản phẩm","aGVsbG8td29ybGQ_","hello-world?","hello-world?","PASS","tests/qa-346.js","",""
+"ENC-162","Encode có tạo Base64URL riêng không","Node v24.22.1, codec.js của sản phẩm","hello-world?","aGVsbG8td29ybGQ_","aGVsbG8td29ybGQ_","PASS","tests/qa-346.js","",""
+"DEC-010","Base64 sai định dạng","Node v24.22.1, codec.js của sản phẩm","!!!***","Báo lỗi, không trả kết quả sai","ERROR: Mã Base64 không hợp lệ. Kiểm tra lại mã đã dán.","PASS","tests/qa-346.js","",""
+"DEC-011","Base64 chỉ dấu =","Node v24.22.1, codec.js của sản phẩm","==","Báo lỗi, không trả kết quả sai","ERROR: Mã Base64 không hợp lệ. Kiểm tra lại mã đã dán.","PASS","tests/qa-346.js","",""
+"DEC-012","Base64 xuống dòng/khoảng trắng","Node v24.22.1, codec.js của sản phẩm","SGVs
+bG8=","Hello","Hello","PASS","tests/qa-346.js","",""
+"DEC-013","URL %20","Node v24.22.1, codec.js của sản phẩm","%20"," "," ","PASS","tests/qa-346.js","",""
+"DEC-014","URL %2F","Node v24.22.1, codec.js của sản phẩm","%2F","/","/","PASS","tests/qa-346.js","",""
+"DEC-015","URL %25","Node v24.22.1, codec.js của sản phẩm","%25","%","%","PASS","tests/qa-346.js","",""
+"DEC-016","URL Xin%20ch%C3%A0o","Node v24.22.1, codec.js của sản phẩm","Xin%20ch%C3%A0o","Xin chào","Xin chào","PASS","tests/qa-346.js","",""
+"DEC-017","URL a+b","Node v24.22.1, codec.js của sản phẩm","a+b","a b","a b","PASS","tests/qa-346.js","",""
+"DEC-018","URL % không hợp lệ","Node v24.22.1, codec.js của sản phẩm","%ZZ","Báo lỗi, không trả kết quả sai","ERROR: Mã URL không hợp lệ. Kiểm tra các đoạn bắt đầu bằng %.","PASS","tests/qa-346.js","",""
+"DEC-019","URL % cụt","Node v24.22.1, codec.js của sản phẩm","abc%2","Báo lỗi, không trả kết quả sai","ERROR: Mã URL không hợp lệ. Kiểm tra các đoạn bắt đầu bằng %.","PASS","tests/qa-346.js","",""
+"DEC-020","Phân biệt encodeURIComponent/encodeURI","Node v24.22.1, codec.js của sản phẩm","https://x.vn/a b?x=1","https://x.vn/a%20b?x=1","https://x.vn/a%20b?x=1","PASS","tests/qa-346.js","",""
+"DEC-021","HTML named","Node v24.22.1, codec.js của sản phẩm","caf&eacute; &Dstrok;","café Đ","café Đ","PASS","tests/qa-346.js","",""
+"DEC-022","HTML numeric","Node v24.22.1, codec.js của sản phẩm","&#233;&#272;","éĐ","éĐ","PASS","tests/qa-346.js","",""
+"DEC-023","HTML hex entity","Node v24.22.1, codec.js của sản phẩm","&#xE9;&#X110;","éĐ","éĐ","PASS","tests/qa-346.js","",""
+"DEC-024","HTML không hoàn chỉnh giữ nguyên","Node v24.22.1, codec.js của sản phẩm","a & b &amp","a & b &amp","a & b &amp","PASS","tests/qa-346.js","",""
+"DEC-025","HTML lồng nhau một lớp","Node v24.22.1, codec.js của sản phẩm","&amp;lt;","&lt;","&lt;","PASS","tests/qa-346.js","",""
+"DEC-026","HTML tên lạ giữ nguyên","Node v24.22.1, codec.js của sản phẩm","&foo;","&foo;","&foo;","PASS","tests/qa-346.js","",""
+"DEC-027","Unicode surrogate pair","Node v24.22.1, codec.js của sản phẩm","\uD83D\uDE00","😀","😀","PASS","tests/qa-346.js","",""
+"DEC-028","Unicode kết hợp","Node v24.22.1, codec.js của sản phẩm","\u0065\u0301","é","é","PASS","tests/qa-346.js","",""
+"DEC-029","Unicode escape không hợp lệ","Node v24.22.1, codec.js của sản phẩm","\uZZZZ","Báo lỗi, không trả kết quả sai","ERROR: Không thấy mã dạng \uXXXX. Kiểm tra lại nội dung đã dán.","PASS","tests/qa-346.js","",""
+"DEC-030","Unicode vượt 10FFFF","Node v24.22.1, codec.js của sản phẩm","\u{110000}","Báo lỗi, không trả kết quả sai","ERROR: Mã Unicode \u{110000} không hợp lệ.","PASS","tests/qa-346.js","",""
+"DEC-031","Unicode lone surrogate bị từ chối","Node v24.22.1, codec.js của sản phẩm","\uD83D","Báo lỗi, không trả kết quả sai","ERROR: Nội dung có ký tự Unicode không hợp lệ (surrogate đơn lẻ). Kiểm tra lại mã đã dán.","PASS","tests/qa-346.js","",""
+"DEC-032","Hex dạng 48656C6C6F","Node v24.22.1, codec.js của sản phẩm","48656C6C6F","Hello","Hello","PASS","tests/qa-346.js","",""
+"DEC-033","Hex dạng 48 65 6c 6c 6f","Node v24.22.1, codec.js của sản phẩm","48 65 6c 6c 6f","Hello","Hello","PASS","tests/qa-346.js","",""
+"DEC-034","Hex dạng 0x48, 0x65","Node v24.22.1, codec.js của sản phẩm","0x48, 0x65","He","He","PASS","tests/qa-346.js","",""
+"DEC-035","Hex lẻ ký tự","Node v24.22.1, codec.js của sản phẩm","486","Báo lỗi, không trả kết quả sai","ERROR: Mã Hex không hợp lệ hoặc bị thiếu một ký tự.","PASS","tests/qa-346.js","",""
+"DEC-036","Hex ký tự lạ","Node v24.22.1, codec.js của sản phẩm","48ZZ","Báo lỗi, không trả kết quả sai","ERROR: Mã Hex không hợp lệ hoặc bị thiếu một ký tự.","PASS","tests/qa-346.js","",""
+"DEC-037","Hex không phải UTF-8","Node v24.22.1, codec.js của sản phẩm","FFFE","Báo lỗi, không trả kết quả sai","ERROR: Kết quả không phải chữ UTF-8 hợp lệ. Kiểm tra lại mã đã dán.","PASS","tests/qa-346.js","",""
+"DEC-038","Binary có dấu cách","Node v24.22.1, codec.js của sản phẩm","01001000 01101001","Hi","Hi","PASS","tests/qa-346.js","",""
+"DEC-039","Binary không chia hết 8","Node v24.22.1, codec.js của sản phẩm","0100100","Báo lỗi, không trả kết quả sai","ERROR: Mã nhị phân phải chỉ gồm 0 và 1, đủ nhóm 8 số.","PASS","tests/qa-346.js","",""
+"DEC-040","Binary ký tự 2","Node v24.22.1, codec.js của sản phẩm","01001002","Báo lỗi, không trả kết quả sai","ERROR: Mã nhị phân phải chỉ gồm 0 và 1, đủ nhóm 8 số.","PASS","tests/qa-346.js","",""
+"DEC-041","Base32 chữ thường","Node v24.22.1, codec.js của sản phẩm","mzxw6===","foo","foo","PASS","tests/qa-346.js","",""
+"DEC-042","Base32 không padding","Node v24.22.1, codec.js của sản phẩm","MZXW6","foo","foo","PASS","tests/qa-346.js","",""
+"DEC-043","Base32 ngoài bảng chữ (1,8,9)","Node v24.22.1, codec.js của sản phẩm","MZXW189=","Báo lỗi, không trả kết quả sai","ERROR: Mã Base32 không hợp lệ. Kiểm tra lại mã đã dán.","PASS","tests/qa-346.js","",""
+"DEC-044","ROT13 hai lần về gốc","Node v24.22.1, codec.js của sản phẩm","Hello 123 <&>","Hello 123 <&>","Hello 123 <&>","PASS","tests/qa-346.js","",""
+"AUT-001","Nhận Base64","Node v24.22.1, codec.js của sản phẩm","WGluIGNow6Bv","base64: Xin chào","base64: Xin chào","PASS","tests/qa-346.js","",""
+"AUT-002","Nhận URL","Node v24.22.1, codec.js của sản phẩm","Xin%20ch%C3%A0o","url: Xin chào","url: Xin chào","PASS","tests/qa-346.js","",""
+"AUT-003","Nhận Unicode","Node v24.22.1, codec.js của sản phẩm","\u0058\u0069\u006E","unicode: Xin","unicode: Xin","PASS","tests/qa-346.js","",""
+"AUT-004","Nhận HTML","Node v24.22.1, codec.js của sản phẩm","caf&eacute;","html: café","html: café","PASS","tests/qa-346.js","",""
+"AUT-005","Nhận Hex","Node v24.22.1, codec.js của sản phẩm","48656c6c6f","hex: Hello","hex: Hello","PASS","tests/qa-346.js","",""
+"AUT-006","Nhận Binary","Node v24.22.1, codec.js của sản phẩm","01001000 01101001","binary: Hi","binary: Hi","PASS","tests/qa-346.js","",""
+"AUT-007","Nhận Base32 có padding","Node v24.22.1, codec.js của sản phẩm","MZXW6YTBOI======","base32: foobar","base32: foobar","PASS","tests/qa-346.js","",""
+"AUT-008","Nhận Base32 không padding","Node v24.22.1, codec.js của sản phẩm","JBSWY3DP","base32: Hello","base32: Hello","PASS","tests/qa-346.js","",""
+"AUT-009","ROT13 là khả năng thấp, không tự chọn","Node v24.22.1, codec.js của sản phẩm","Uryyb Jbeyq","AMBIGUOUS: rot13(20)","AMBIGUOUS: rot13(20)","PASS","tests/qa-346.js","",""
+"AUT-010","Văn bản thường tiếng Việt không bị biến đổi","Node v24.22.1, codec.js của sản phẩm","Tiếng Việt","ERROR: Chưa tự nhận diện được mã này. Chọn đúng loại mã rồi bấm Giải mã.","ERROR: Chưa tự nhận diện được mã này. Chọn đúng loại mã rồi bấm Giải mã.","PASS","tests/qa-346.js","",""
+"AUT-011","Chỉ ký tự đặc biệt","Node v24.22.1, codec.js của sản phẩm","!!!","ERROR: Chưa tự nhận diện được mã này. Chọn đúng loại mã rồi bấm Giải mã.","ERROR: Chưa tự nhận diện được mã này. Chọn đúng loại mã rồi bấm Giải mã.","PASS","tests/qa-346.js","",""
+"AUT-012","Mơ hồ: 4141 là số thường hay Hex","Node v24.22.1, codec.js của sản phẩm","4141","AMBIGUOUS: hex(45)","AMBIGUOUS: hex(45)","PASS","tests/qa-346.js","",""
+"AUT-013","Mơ hồ: TWFu là chữ thường hay Base64","Node v24.22.1, codec.js của sản phẩm","TWFu","AMBIGUOUS: base64(50),rot13(20)","AMBIGUOUS: base64(50),rot13(20)","PASS","tests/qa-346.js","",""
+"AUT-014","Mơ hồ: a b có khoảng trắng","Node v24.22.1, codec.js của sản phẩm","a b","AMBIGUOUS: rot13(20)","AMBIGUOUS: rot13(20)","PASS","tests/qa-346.js","","Không loại khoảng trắng để ép Base64"
+"AUT-015","Trộn Base64 + URL","Node v24.22.1, codec.js của sản phẩm","SGVsbG8=%20","AMBIGUOUS: url(45)","AMBIGUOUS: url(45)","PASS","tests/qa-346.js","",""
+"AUT-016","Hex cũng hợp lệ Base64","Node v24.22.1, codec.js của sản phẩm","48656c6c6f","hex: Hello","hex: Hello","PASS","tests/qa-346.js","","Đúng ý định ca này nhờ ưu tiên Hex"
+"JWT-001","JWT đủ 3 phần, tiếng Việt, lồng nhau, số/boolean/null/array","Node v24.22.1, codec.js của sản phẩm","eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6ImsxIn0.eyJ0ZW4iOiJOZ8aw4budaSBkw7luZyBnaeG6oyIsImlkIjo3LCJvayI6dHJ1ZSwieCI6bnVsbCwiYXJyIjpbMSwiaGFpIl0sImxvbmciOnsiYSI6eyJiIjoyfX0sImV4cCI6MSwibmJmIjoxLCJpYXQiOjF9.chu_ky_gia","Header + Payload JSON đầy đủ","[dài 646 ký tự, sha256=2e4db3e3d6a28c9a] Header:
+{
+  ""alg"": ""HS256"",
+  ""typ"": ""JWT"",
+  ""kid"": ""k1""
+}
+
+Payload:
+{
+  ""ten"": ""Người dùng giả"",
+  ""id"": 7,
+  ""ok"": tr…","PASS","tests/qa-346.js","",""
+"JWT-002","JWT Bearer","Node v24.22.1, codec.js của sản phẩm","Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6ImsxIn0.eyJ0ZW4iOiJOZ8aw4budaSBkw7luZyBnaeG6oyIsImlkIjo3LCJvayI6dHJ1ZSwieCI6bnVsbCwiYXJyIjpbMSwiaGFpIl0sImxvbmciOnsiYSI6eyJiIjoyfX0sImV4cCI6MSwibmJmIjoxLCJpYXQiOjF9.chu_ky_gia","Đọc được như không Bearer","[dài 646 ký tự, sha256=2e4db3e3d6a28c9a] Header:
+{
+  ""alg"": ""HS256"",
+  ""typ"": ""JWT"",
+  ""kid"": ""k1""
+}
+
+Payload:
+{
+  ""ten"": ""Người dùng giả"",
+  ""id"": 7,
+  ""ok"": tr…","PASS","tests/qa-346.js","",""
+"JWT-003","JWT chữ ký rỗng","Node v24.22.1, codec.js của sản phẩm","eyJhbGciOiJub25lIn0.eyJhIjoxfQ.","Đọc được","Header:
+{
+  ""alg"": ""none""
+}
+
+Payload:
+{
+  ""a"": 1
+}
+
+Chữ ký: không kiểm tra (chữ ký rỗng; không xác minh mật mã)
+Cảnh báo: Payload có thể chứa thông tin nhạy cảm, đừng chia sẻ token.
+Thời gian: token không có exp/nbf/iat dạng số để đối chiếu.","PASS","tests/qa-346.js","",""
+"JWT-004","Không tuyên bố xác minh chữ ký","Node v24.22.1, codec.js của sản phẩm","eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6ImsxIn0.eyJ0ZW4iOiJOZ8aw4budaSBkw7luZyBnaeG6oyIsImlkIjo3LCJvayI6dHJ1ZSwieCI6bnVsbCwiYXJyIjpbMSwiaGFpIl0sImxvbmciOnsiYSI6eyJiIjoyfX0sImV4cCI6MSwibmJmIjoxLCJpYXQiOjF9.chu_ky_gia","Ghi rõ không kiểm tra chữ ký","[dài 646 ký tự, sha256=2e4db3e3d6a28c9a] Header:
+{
+  ""alg"": ""HS256"",
+  ""typ"": ""JWT"",
+  ""kid"": ""k1""
+}
+
+Payload:
+{
+  ""ten"": ""Người dùng giả"",
+  ""id"": 7,
+  ""ok"": tr…","PASS","tests/qa-346.js","",""
+"JWT-005","Cảnh báo Payload nhạy cảm","Node v24.22.1, codec.js của sản phẩm","eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6ImsxIn0.eyJ0ZW4iOiJOZ8aw4budaSBkw7luZyBnaeG6oyIsImlkIjo3LCJvayI6dHJ1ZSwieCI6bnVsbCwiYXJyIjpbMSwiaGFpIl0sImxvbmciOnsiYSI6eyJiIjoyfX0sImV4cCI6MSwibmJmIjoxLCJpYXQiOjF9.chu_ky_gia","Có cảnh báo Payload có thể chứa thông tin nhạy cảm","[dài 646 ký tự, sha256=2e4db3e3d6a28c9a] Header:
+{
+  ""alg"": ""HS256"",
+  ""typ"": ""JWT"",
+  ""kid"": ""k1""
+}
+
+Payload:
+{
+  ""ten"": ""Người dùng giả"",
+  ""id"": 7,
+  ""ok"": tr…","PASS","tests/qa-346.js","",""
+"JWT-006","exp đã hết hạn (exp=1)","Node v24.22.1, codec.js của sản phẩm","eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6ImsxIn0.eyJ0ZW4iOiJOZ8aw4budaSBkw7luZyBnaeG6oyIsImlkIjo3LCJvayI6dHJ1ZSwieCI6bnVsbCwiYXJyIjpbMSwiaGFpIl0sImxvbmciOnsiYSI6eyJiIjoyfX0sImV4cCI6MSwibmJmIjoxLCJpYXQiOjF9.chu_ky_gia","Nêu exp đã qua hoặc ghi rõ không đánh giá exp/nbf/iat","[dài 646 ký tự, sha256=2e4db3e3d6a28c9a] Header:
+{
+  ""alg"": ""HS256"",
+  ""typ"": ""JWT"",
+  ""kid"": ""k1""
+}
+
+Payload:
+{
+  ""ten"": ""Người dùng giả"",
+  ""id"": 7,
+  ""ok"": tr…","PASS","tests/qa-346.js","","alg/kid/exp/nbf/iat chỉ hiển thị nguyên văn"
+"JWT-007","Token rỗng","Node v24.22.1, codec.js của sản phẩm","","Báo lỗi, không trả kết quả sai","ERROR: JWT rỗng. Dán token có đúng 3 phần ngăn nhau bằng dấu chấm.","PASS","tests/qa-346.js","",""
+"JWT-008","Thiếu thành phần","Node v24.22.1, codec.js của sản phẩm","abc.def","Báo lỗi, không trả kết quả sai","ERROR: JWT phải có đúng 3 phần ngăn nhau bằng dấu chấm.","PASS","tests/qa-346.js","",""
+"JWT-009","Nhiều dấu chấm","Node v24.22.1, codec.js của sản phẩm","eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6ImsxIn0.eyJ0ZW4iOiJOZ8aw4budaSBkw7luZyBnaeG6oyIsImlkIjo3LCJvayI6dHJ1ZSwieCI6bnVsbCwiYXJyIjpbMSwiaGFpIl0sImxvbmciOnsiYSI6eyJiIjoyfX0sImV4cCI6MSwibmJmIjoxLCJpYXQiOjF9.chu_ky_gia.them","Báo lỗi, không trả kết quả sai","ERROR: JWT phải có đúng 3 phần ngăn nhau bằng dấu chấm.","PASS","tests/qa-346.js","",""
+"JWT-010","Header sai JSON","Node v24.22.1, codec.js của sản phẩm","a2hvbmcganNvbg.eyJhIjoxfQ.x","Báo lỗi, không trả kết quả sai","ERROR: Phần chữ ký của JWT không đúng định dạng Base64URL.","PASS","tests/qa-346.js","",""
+"JWT-011","Payload sai JSON","Node v24.22.1, codec.js của sản phẩm","eyJhbGciOiJIUzI1NiJ9.c2Fp.x","Báo lỗi, không trả kết quả sai","ERROR: Phần chữ ký của JWT không đúng định dạng Base64URL.","PASS","tests/qa-346.js","",""
+"JWT-012","Base64URL không hợp lệ","Node v24.22.1, codec.js của sản phẩm","!!!.@@@.x","Báo lỗi, không trả kết quả sai","ERROR: Phần Header của JWT không đúng định dạng Base64URL.","PASS","tests/qa-346.js","",""
+"JWT-013","Bearer không có token","Node v24.22.1, codec.js của sản phẩm","Bearer ","Báo lỗi, không trả kết quả sai","ERROR: JWT phải có đúng 3 phần ngăn nhau bằng dấu chấm.","PASS","tests/qa-346.js","",""
+"JWT-014","Token bị cắt","Node v24.22.1, codec.js của sản phẩm","eyJhbGciOiJIUzI1NiIs","Báo lỗi, không trả kết quả sai","ERROR: JWT phải có đúng 3 phần ngăn nhau bằng dấu chấm.","PASS","tests/qa-346.js","",""
+"JWT-015","Ký tự lạ","Node v24.22.1, codec.js của sản phẩm","eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6ImsxIn0.eyJ0ZW4iOiJOZ8aw4budaSBkw7luZyBnaeG6oyIsImlkIjo3LCJvayI6dHJ1ZSwieCI6bnVsbCwiYXJyIjpbMSwiaGFpIl0sImxvbmciOnsiYSI6eyJiIjoyfX0sImV4cCI6MSwibmJmIjoxLCJpYXQiOjF9.chu_ky_gia###","Báo lỗi, không trả kết quả sai","ERROR: Phần chữ ký của JWT không đúng định dạng Base64URL.","PASS","tests/qa-346.js","","Ký tự lạ ở chữ ký: addon không kiểm tra chữ ký nên có thể vẫn đọc"
+"HSH-001","MD5 đối chiếu Node crypto (rỗng)","Node v24.22.1, codec.js của sản phẩm","","d41d8cd98f00b204e9800998ecf8427e","d41d8cd98f00b204e9800998ecf8427e","PASS","tests/qa-346.js","",""
+"HSH-002","MD5 đối chiếu Node crypto","Node v24.22.1, codec.js của sản phẩm","Hello World","b10a8db164e0754105b7a99be72e3fe5","b10a8db164e0754105b7a99be72e3fe5","PASS","tests/qa-346.js","",""
+"HSH-003","MD5 đối chiếu Node crypto","Node v24.22.1, codec.js của sản phẩm","Xin chào Việt Nam","fa2bd752782454b40d6b4ac3136dc1d2","fa2bd752782454b40d6b4ac3136dc1d2","PASS","tests/qa-346.js","",""
+"HSH-004","MD5 đối chiếu Node crypto","Node v24.22.1, codec.js của sản phẩm","😀🚀❤️","bf04d38456f0d4660076a264b874cabb","bf04d38456f0d4660076a264b874cabb","PASS","tests/qa-346.js","",""
+"HSH-005","MD5 đối chiếu Node crypto","Node v24.22.1, codec.js của sản phẩm","dòng 1
+dòng 2
+","0a10525d09198e5c9838744f02f11a03","0a10525d09198e5c9838744f02f11a03","PASS","tests/qa-346.js","",""
+"HSH-006","MD5 đối chiếu Node crypto","Node v24.22.1, codec.js của sản phẩm","[dài 100000 ký tự, sha256=d69e689881578332] xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx…","d5816f35916d1d9482fb0f1ec201101d","d5816f35916d1d9482fb0f1ec201101d","PASS","tests/qa-346.js","",""
+"HSH-007","md5 ổn định, độ dài, hex thường, khác 1 ký tự","Node v24.22.1, codec.js của sản phẩm","giống nhau / giống nhau!","Cùng digest khi giống; khác khi lệch 1 ký tự; 32 hex thường","d10c92f038831bf57f63e56316ed38ba | 814075a9f870ab823e2ddd90098540aa","PASS","tests/qa-346.js","","Khác digest chỉ chứng minh khác nhau ở ca này; collision vẫn tồn tại về lý thuyết"
+"HSH-008","md5 không giải ngược","Node v24.22.1, codec.js của sản phẩm","d10c92f038831bf57f63e56316ed38ba","Báo lỗi, không trả kết quả sai","ERROR: MD5 là hash một chiều, không giải mã ngược lại được.","PASS","tests/qa-346.js","",""
+"HSH-009","SHA1 đối chiếu Node crypto (rỗng)","Node v24.22.1, codec.js của sản phẩm","","da39a3ee5e6b4b0d3255bfef95601890afd80709","da39a3ee5e6b4b0d3255bfef95601890afd80709","PASS","tests/qa-346.js","",""
+"HSH-010","SHA1 đối chiếu Node crypto","Node v24.22.1, codec.js của sản phẩm","Hello World","0a4d55a8d778e5022fab701977c5d840bbc486d0","0a4d55a8d778e5022fab701977c5d840bbc486d0","PASS","tests/qa-346.js","",""
+"HSH-011","SHA1 đối chiếu Node crypto","Node v24.22.1, codec.js của sản phẩm","Xin chào Việt Nam","1340e95613b180040da4a6095ccb3618d8b444ec","1340e95613b180040da4a6095ccb3618d8b444ec","PASS","tests/qa-346.js","",""
+"HSH-012","SHA1 đối chiếu Node crypto","Node v24.22.1, codec.js của sản phẩm","😀🚀❤️","b44c251c23d659fcd133cc1bf095aa78262c6bbf","b44c251c23d659fcd133cc1bf095aa78262c6bbf","PASS","tests/qa-346.js","",""
+"HSH-013","SHA1 đối chiếu Node crypto","Node v24.22.1, codec.js của sản phẩm","dòng 1
+dòng 2
+","c9d97ee29b901a9df493a6bf07c81400cb0d633e","c9d97ee29b901a9df493a6bf07c81400cb0d633e","PASS","tests/qa-346.js","",""
+"HSH-014","SHA1 đối chiếu Node crypto","Node v24.22.1, codec.js của sản phẩm","[dài 100000 ký tự, sha256=d69e689881578332] xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx…","f6ee99edde6199a3e982c46ef72bdd5cb5e41ddf","f6ee99edde6199a3e982c46ef72bdd5cb5e41ddf","PASS","tests/qa-346.js","",""
+"HSH-015","sha1 ổn định, độ dài, hex thường, khác 1 ký tự","Node v24.22.1, codec.js của sản phẩm","giống nhau / giống nhau!","Cùng digest khi giống; khác khi lệch 1 ký tự; 40 hex thường","2abfbf4e0dc9b642567e65cf37468e079bbc7900 | 519017b299c1a7fba91058e4b3246ab733e5bf04","PASS","tests/qa-346.js","","Khác digest chỉ chứng minh khác nhau ở ca này; collision vẫn tồn tại về lý thuyết"
+"HSH-016","sha1 không giải ngược","Node v24.22.1, codec.js của sản phẩm","2abfbf4e0dc9b642567e65cf37468e079bbc7900","Báo lỗi, không trả kết quả sai","ERROR: SHA-1 là hash một chiều, không giải mã ngược lại được.","PASS","tests/qa-346.js","",""
+"HSH-017","SHA256 đối chiếu Node crypto (rỗng)","Node v24.22.1, codec.js của sản phẩm","","e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855","e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855","PASS","tests/qa-346.js","",""
+"HSH-018","SHA256 đối chiếu Node crypto","Node v24.22.1, codec.js của sản phẩm","Hello World","a591a6d40bf420404a011733cfb7b190d62c65bf0bcda32b57b277d9ad9f146e","a591a6d40bf420404a011733cfb7b190d62c65bf0bcda32b57b277d9ad9f146e","PASS","tests/qa-346.js","",""
+"HSH-019","SHA256 đối chiếu Node crypto","Node v24.22.1, codec.js của sản phẩm","Xin chào Việt Nam","1fa1a1654ef2aaf82bada966451f33b5b15a2375c9737d85b857a5bc29cffd97","1fa1a1654ef2aaf82bada966451f33b5b15a2375c9737d85b857a5bc29cffd97","PASS","tests/qa-346.js","",""
+"HSH-020","SHA256 đối chiếu Node crypto","Node v24.22.1, codec.js của sản phẩm","😀🚀❤️","10a54a0f6fcf11fb68acc4b5c4208e79ade1d2776a1822caec60963e6656abbe","10a54a0f6fcf11fb68acc4b5c4208e79ade1d2776a1822caec60963e6656abbe","PASS","tests/qa-346.js","",""
+"HSH-021","SHA256 đối chiếu Node crypto","Node v24.22.1, codec.js của sản phẩm","dòng 1
+dòng 2
+","d874971ff2b10f4285f761fffeefa679c3133c285e31f953831f74dc513b2aaf","d874971ff2b10f4285f761fffeefa679c3133c285e31f953831f74dc513b2aaf","PASS","tests/qa-346.js","",""
+"HSH-022","SHA256 đối chiếu Node crypto","Node v24.22.1, codec.js của sản phẩm","[dài 100000 ký tự, sha256=d69e689881578332] xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx…","d69e68988157833272305aaf21f453c800346e8a3640db6578e260215542e5d4","d69e68988157833272305aaf21f453c800346e8a3640db6578e260215542e5d4","PASS","tests/qa-346.js","",""
+"HSH-023","sha256 ổn định, độ dài, hex thường, khác 1 ký tự","Node v24.22.1, codec.js của sản phẩm","giống nhau / giống nhau!","Cùng digest khi giống; khác khi lệch 1 ký tự; 64 hex thường","91018fefa26f8fc01739394abe462ef7580ddfec622b8a5aac48cd8be724332d | b06ca2972cdd54852b95ff3faadca066209220238c743cc764e186f9b98538b4","PASS","tests/qa-346.js","","Khác digest chỉ chứng minh khác nhau ở ca này; collision vẫn tồn tại về lý thuyết"
+"HSH-024","sha256 không giải ngược","Node v24.22.1, codec.js của sản phẩm","91018fefa26f8fc01739394abe462ef7580ddfec622b8a5aac48cd8be724332d","Báo lỗi, không trả kết quả sai","ERROR: SHA-256 là hash một chiều, không giải mã ngược lại được.","PASS","tests/qa-346.js","",""
+"HSH-025","SHA384 đối chiếu Node crypto (rỗng)","Node v24.22.1, codec.js của sản phẩm","","38b060a751ac96384cd9327eb1b1e36a21fdb71114be07434c0cc7bf63f6e1da274edebfe76f65fbd51ad2f14898b95b","38b060a751ac96384cd9327eb1b1e36a21fdb71114be07434c0cc7bf63f6e1da274edebfe76f65fbd51ad2f14898b95b","PASS","tests/qa-346.js","",""
+"HSH-026","SHA384 đối chiếu Node crypto","Node v24.22.1, codec.js của sản phẩm","Hello World","99514329186b2f6ae4a1329e7ee6c610a729636335174ac6b740f9028396fcc803d0e93863a7c3d90f86beee782f4f3f","99514329186b2f6ae4a1329e7ee6c610a729636335174ac6b740f9028396fcc803d0e93863a7c3d90f86beee782f4f3f","PASS","tests/qa-346.js","",""
+"HSH-027","SHA384 đối chiếu Node crypto","Node v24.22.1, codec.js của sản phẩm","Xin chào Việt Nam","96f52a841461f727b93e1fc1ec5d58befc47eef9401f573c4f65db7bb74a10007c59eedb66836f096cf5b565f0590d9f","96f52a841461f727b93e1fc1ec5d58befc47eef9401f573c4f65db7bb74a10007c59eedb66836f096cf5b565f0590d9f","PASS","tests/qa-346.js","",""
+"HSH-028","SHA384 đối chiếu Node crypto","Node v24.22.1, codec.js của sản phẩm","😀🚀❤️","7f275478176a0fd18ea171fd77da41b92d6a3598b2809855c60672bf06c4504f422c5272adf4019baca5c00fba603668","7f275478176a0fd18ea171fd77da41b92d6a3598b2809855c60672bf06c4504f422c5272adf4019baca5c00fba603668","PASS","tests/qa-346.js","",""
+"HSH-029","SHA384 đối chiếu Node crypto","Node v24.22.1, codec.js của sản phẩm","dòng 1
+dòng 2
+","0ef63b522c5678dee0ddebe69b44268f5e1bed0bfbb9032e1376979262a37cfc9c9c626b9f1431dc9f4579267b37fda0","0ef63b522c5678dee0ddebe69b44268f5e1bed0bfbb9032e1376979262a37cfc9c9c626b9f1431dc9f4579267b37fda0","PASS","tests/qa-346.js","",""
+"HSH-030","SHA384 đối chiếu Node crypto","Node v24.22.1, codec.js của sản phẩm","[dài 100000 ký tự, sha256=d69e689881578332] xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx…","eed16e7f0771a737fa6f7b55682791216ee64abd47fa0e6f701d6523fdca3d4950af93b721217b2c46f014f8c6c4da59","eed16e7f0771a737fa6f7b55682791216ee64abd47fa0e6f701d6523fdca3d4950af93b721217b2c46f014f8c6c4da59","PASS","tests/qa-346.js","",""
+"HSH-031","sha384 ổn định, độ dài, hex thường, khác 1 ký tự","Node v24.22.1, codec.js của sản phẩm","giống nhau / giống nhau!","Cùng digest khi giống; khác khi lệch 1 ký tự; 96 hex thường","3065c4d32b765d2b2e483da533406e4321a9cfc289c77e23110658db76e0dac47b9c617a2745c29b2536853e6d9afed7 | 36d5cca5759c8944d520bc13ba3100e62b8a592d0572a7bf644a476e797a00d4ff27eb1257198a151d33818e7c730ecc","PASS","tests/qa-346.js","","Khác digest chỉ chứng minh khác nhau ở ca này; collision vẫn tồn tại về lý thuyết"
+"HSH-032","sha384 không giải ngược","Node v24.22.1, codec.js của sản phẩm","3065c4d32b765d2b2e483da533406e4321a9cfc289c77e23110658db76e0dac47b9c617a2745c29b2536853e6d9afed7","Báo lỗi, không trả kết quả sai","ERROR: SHA-384 là hash một chiều, không giải mã ngược lại được.","PASS","tests/qa-346.js","",""
+"HSH-033","SHA512 đối chiếu Node crypto (rỗng)","Node v24.22.1, codec.js của sản phẩm","","cf83e1357eefb8bdf1542850d66d8007d620e4050b5715dc83f4a921d36ce9ce47d0d13c5d85f2b0ff8318d2877eec2f63b931bd47417a81a538327af927da3e","cf83e1357eefb8bdf1542850d66d8007d620e4050b5715dc83f4a921d36ce9ce47d0d13c5d85f2b0ff8318d2877eec2f63b931bd47417a81a538327af927da3e","PASS","tests/qa-346.js","",""
+"HSH-034","SHA512 đối chiếu Node crypto","Node v24.22.1, codec.js của sản phẩm","Hello World","2c74fd17edafd80e8447b0d46741ee243b7eb74dd2149a0ab1b9246fb30382f27e853d8585719e0e67cbda0daa8f51671064615d645ae27acb15bfb1447f459b","2c74fd17edafd80e8447b0d46741ee243b7eb74dd2149a0ab1b9246fb30382f27e853d8585719e0e67cbda0daa8f51671064615d645ae27acb15bfb1447f459b","PASS","tests/qa-346.js","",""
+"HSH-035","SHA512 đối chiếu Node crypto","Node v24.22.1, codec.js của sản phẩm","Xin chào Việt Nam","33d82b2024544c88f60e710d2bf446eb215f0aa097087d6c32d82427f6d90d0ac3aa99bcb286b712463a57c7556bb89164b9ac1a04b112bf096387218fada685","33d82b2024544c88f60e710d2bf446eb215f0aa097087d6c32d82427f6d90d0ac3aa99bcb286b712463a57c7556bb89164b9ac1a04b112bf096387218fada685","PASS","tests/qa-346.js","",""
+"HSH-036","SHA512 đối chiếu Node crypto","Node v24.22.1, codec.js của sản phẩm","😀🚀❤️","f9dc9c191b7227cb8d116c1455fd9ba3907acc8f533afdaddd4f768a174ac4d83339a7e04a3eb1a34bc1c615a34fa0855b345b4cadbd32d9789de018a0e936fd","f9dc9c191b7227cb8d116c1455fd9ba3907acc8f533afdaddd4f768a174ac4d83339a7e04a3eb1a34bc1c615a34fa0855b345b4cadbd32d9789de018a0e936fd","PASS","tests/qa-346.js","",""
+"HSH-037","SHA512 đối chiếu Node crypto","Node v24.22.1, codec.js của sản phẩm","dòng 1
+dòng 2
+","11f0efad2f2be85d4398dd3dcb40c11c61487b0d3af1e3ffc80b8fec8a61c40477e8614cc500cd96bdb35762e3b4b6c9b6221fa268944549541aafbfea9def3d","11f0efad2f2be85d4398dd3dcb40c11c61487b0d3af1e3ffc80b8fec8a61c40477e8614cc500cd96bdb35762e3b4b6c9b6221fa268944549541aafbfea9def3d","PASS","tests/qa-346.js","",""
+"HSH-038","SHA512 đối chiếu Node crypto","Node v24.22.1, codec.js của sản phẩm","[dài 100000 ký tự, sha256=d69e689881578332] xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx…","2d23dd09caf6e50db183bab106d2fd4c222fcc552d2c708d1606009e981c74605c604dd4302c72b052bd0e3fcbb006bb55c813469b10b85abab30b964a16d18c","2d23dd09caf6e50db183bab106d2fd4c222fcc552d2c708d1606009e981c74605c604dd4302c72b052bd0e3fcbb006bb55c813469b10b85abab30b964a16d18c","PASS","tests/qa-346.js","",""
+"HSH-039","sha512 ổn định, độ dài, hex thường, khác 1 ký tự","Node v24.22.1, codec.js của sản phẩm","giống nhau / giống nhau!","Cùng digest khi giống; khác khi lệch 1 ký tự; 128 hex thường","cdc8c6b8243cd12200b675ff304b60a333d5e9bbb726b1cb61aa75f836083c07fd900323fe6e7bc54eab82f5039066ad91c1bbb8a8ae5b595d07620b9e26f5f4 | 636fcdc05c57579ab8ff3b10ba79916210268222b20246a24f9b658d5c33cd1d55d6fba6119fdc2cb3144649a22f2b66b66c45f8e9e037e0bed95480cde3f699","PASS","tests/qa-346.js","","Khác digest chỉ chứng minh khác nhau ở ca này; collision vẫn tồn tại về lý thuyết"
+"HSH-040","sha512 không giải ngược","Node v24.22.1, codec.js của sản phẩm","cdc8c6b8243cd12200b675ff304b60a333d5e9bbb726b1cb61aa75f836083c07fd900323fe6e7bc54eab82f5039066ad91c1bbb8a8ae5b595d07620b9e26f5f4","Báo lỗi, không trả kết quả sai","ERROR: SHA-512 là hash một chiều, không giải mã ngược lại được.","PASS","tests/qa-346.js","",""
+"HSH-041","Chức năng so sánh hai nội dung trong giao diện","Node v24.22.1, codec.js của sản phẩm","popup.html + compareHash","Có hai ô và kết quả so sánh","Có hai ô và kết quả so sánh","PASS","tests/qa-346.js","Medium",""
+"HSH-042","Cảnh báo MD5/SHA-1 yếu, hash không phải password hashing","Node v24.22.1, codec.js của sản phẩm","popup.js + HUONG-DAN.txt","Có cảnh báo","Có cảnh báo","PASS","tests/qa-346.js","Low",""
+"SEC-001","Không fetch/XHR/WebSocket/sendBeacon","Đọc mã nguồn + regex","codec.js, html-entities.js, popup.js, background.js, popup.html, manifest.json, result.html, result.js, pretty.js","0 kết quả","0 kết quả","PASS","tests/qa-346.js","","Quét tĩnh đã thực thi; không thay quan sát mạng runtime"
+"SEC-002","Không URL ngoài/CDN/remote script","Đọc mã nguồn + regex","codec.js, html-entities.js, popup.js, background.js, popup.html, manifest.json, result.html, result.js, pretty.js","0 kết quả","0 kết quả","PASS","tests/qa-346.js","","Quét tĩnh đã thực thi; không thay quan sát mạng runtime"
+"SEC-003","Không innerHTML/outerHTML/document.write","Đọc mã nguồn + regex","codec.js, html-entities.js, popup.js, background.js, popup.html, manifest.json, result.html, result.js, pretty.js","0 kết quả","0 kết quả","PASS","tests/qa-346.js","","Quét tĩnh đã thực thi; không thay quan sát mạng runtime"
+"SEC-004","Không eval/Function/dynamic import","Đọc mã nguồn + regex","codec.js, html-entities.js, popup.js, background.js, popup.html, manifest.json, result.html, result.js, pretty.js","0 kết quả","0 kết quả","PASS","tests/qa-346.js","","Quét tĩnh đã thực thi; không thay quan sát mạng runtime"
+"SEC-005","Không localStorage/sessionStorage/IndexedDB/cookie","Đọc mã nguồn + regex","codec.js, html-entities.js, popup.js, background.js, popup.html, manifest.json, result.html, result.js, pretty.js","0 kết quả","0 kết quả","PASS","tests/qa-346.js","","Quét tĩnh đã thực thi; không thay quan sát mạng runtime"
+"SEC-006","Không console log dữ liệu","Đọc mã nguồn + regex","codec.js, html-entities.js, popup.js, background.js, popup.html, manifest.json, result.html, result.js, pretty.js","0 kết quả","0 kết quả","PASS","tests/qa-346.js","","Quét tĩnh đã thực thi; không thay quan sát mạng runtime"
+"SEC-007","Không analytics/telemetry","Đọc mã nguồn + regex","codec.js, html-entities.js, popup.js, background.js, popup.html, manifest.json, result.html, result.js, pretty.js","0 kết quả","0 kết quả","PASS","tests/qa-346.js","","Quét tĩnh đã thực thi; không thay quan sát mạng runtime"
+"SEC-008","Hiển thị kết quả bằng DOM an toàn textContent/createTextNode","Đọc mã nguồn","popup.js + result.js","Không dựng HTML từ input","textContent + createTextNode, không innerHTML","PASS","tests/qa-346.js","","XSS runtime vẫn BLOCKED vì không có Chrome"
+"SEC-009","Lưu trữ nội dung người dùng/JWT","Đọc mã nguồn + mock run-tests","background.js + result.js","Không lưu, hoặc lưu tạm có TTL và xóa chắc chắn","TTL 2 phút, dọn khi khởi động, trang kết quả từ chối hết hạn (hành vi: tests/run-tests.js)","PASS","tests/qa-346.js","Medium",""
+"SEC-010","Giới hạn kích thước input chống treo","Chạy codec","binary 262.145 ký tự","Có giới hạn hoặc xử lý bất đồng bộ","Nội dung quá lớn cho Nhị phân: tối đa 262.144 ký tự, bạn đang có 262.145 ký tự. Hãy chia nhỏ nội dung.","PASS","tests/qa-346.js","Medium",""
+"SEC-011","Quota storage.session với đoạn chọn lớn","Đọc mã nguồn + mock","background.js","Bắt lỗi và báo người dùng","Bắt lỗi set/windows, cửa sổ báo lỗi hoặc dấu ! (mock: tests/run-tests.js)","PASS","tests/qa-346.js","Medium","Runtime Chrome thật vẫn BLOCKED"
+"SEC-012","Quan sát lưu lượng mạng runtime","Cần Chrome thật","Chrome DevTools","Không có request","Không có Chrome trong môi trường","BLOCKED","tests/qa-346.js","","OFFLINE NOT VERIFIED ở runtime"
+"SEC-013","Giải mã HTML nguy hiểm chỉ trả chuỗi","Node v24.22.1, codec.js của sản phẩm","&lt;script&gt;…","<script>alert(1)</script> dạng chuỗi","<script>alert(1)</script>","PASS","tests/qa-346.js","","Hiển thị runtime BLOCKED"
+"ARC-001","Manifest V3, service worker, action","Đọc manifest","manifest.json","MV3 + background.service_worker + action.onClicked mo cua so chinh","[3,{""service_worker"":""background.js""},{""default_icon"":{""16"":""icons/icon16.png"",""32"":""icons/icon32.png"",""48"":""icons/icon48.png"",""128"":""icons/icon128.png""},""default_title"":""Dicot & Encot""}]","PASS","tests/qa-346.js","",""
+"ARC-002","Least privilege","Đọc manifest","manifest.json","Chỉ quyền cần thiết, không host_permissions/content_scripts","permissions=contextMenus,storage,sidePanel; host=không; content_scripts=không; web_accessible=không","PASS","tests/qa-346.js","","CSP không khai báo riêng, dùng mặc định MV3"
+"ARC-003","Clipboard: quyền và hành vi","Cần Chrome thật","popup.js + result.js navigator.clipboard.writeText","Chép được trên Chrome thật","Không khai báo clipboardWrite; chưa chạy Chrome","BLOCKED","tests/qa-346.js","","Có đường lui chọn chữ + Cmd/Ctrl+C"
+"ARC-004","Dependency bên thứ ba","Khảo sát thư mục","toàn bộ thư mục","Liệt kê đủ","Không package.json, không thư viện, không CDN; chỉ API Chrome/Web Crypto","PASS","tests/qa-346.js","",""
+"LIC-001","License sản phẩm và bảng HTML5","Khảo sát thư mục","toàn bộ thư mục","Có LICENSE/ghi nguồn","LICENSE giữ mọi quyền; bảng tách riêng, ghi đối chiếu HTML5 chuẩn","PASS","tests/qa-346.js","Low",""
+"ARC-005","Test nằm trong gói sản phẩm","Khảo sát thư mục","dicot-encot/","Có test chạy lại được","tests/ + CHANGELOG.md trong gói","PASS","tests/qa-346.js","Low",""
+"ARC-006","Nhất quán popup/Context Menu","Đọc mã nguồn","codec.js dùng chung","Cùng thuật toán","Cả hai nạp codec.js; chuột phải chỉ Giải mã, không Mã hóa/Hash","PASS","tests/qa-346.js","","Khác phạm vi chức năng, không khác thuật toán"
+"UI-001","Mở/đóng popup","Cần Chrome thật","Chrome thật","Hoạt động đúng","Môi trường không có Chrome/Chromium, Chrome thật chưa thử bản 1.0.3","BLOCKED","tests/qa-346.js","","Mock cũ không được tính là runtime"
+"UI-002","Nhập và chọn thuật toán","Cần Chrome thật","Chrome thật","Hoạt động đúng","Môi trường không có Chrome/Chromium, Chrome thật chưa thử bản 1.0.3","BLOCKED","tests/qa-346.js","","Mock cũ không được tính là runtime"
+"UI-003","Nút Mã hóa/Giải mã/Hash","Cần Chrome thật","Chrome thật","Hoạt động đúng","Môi trường không có Chrome/Chromium, Chrome thật chưa thử bản 1.0.3","BLOCKED","tests/qa-346.js","","Mock cũ không được tính là runtime"
+"UI-004","Chép kết quả","Cần Chrome thật","Chrome thật","Hoạt động đúng","Môi trường không có Chrome/Chromium, Chrome thật chưa thử bản 1.0.3","BLOCKED","tests/qa-346.js","","Mock cũ không được tính là runtime"
+"UI-005","Đưa kết quả lên trên","Cần Chrome thật","Chrome thật","Hoạt động đúng","Môi trường không có Chrome/Chromium, Chrome thật chưa thử bản 1.0.3","BLOCKED","tests/qa-346.js","","Mock cũ không được tính là runtime"
+"UI-006","Xóa","Cần Chrome thật","Chrome thật","Hoạt động đúng","Môi trường không có Chrome/Chromium, Chrome thật chưa thử bản 1.0.3","BLOCKED","tests/qa-346.js","","Mock cũ không được tính là runtime"
+"UI-007","Thông báo lỗi trên giao diện","Cần Chrome thật","Chrome thật","Hoạt động đúng","Môi trường không có Chrome/Chromium, Chrome thật chưa thử bản 1.0.3","BLOCKED","tests/qa-346.js","","Mock cũ không được tính là runtime"
+"UI-008","Nội dung dài/Unicode trên giao diện","Cần Chrome thật","Chrome thật","Hoạt động đúng","Môi trường không có Chrome/Chromium, Chrome thật chưa thử bản 1.0.3","BLOCKED","tests/qa-346.js","","Mock cũ không được tính là runtime"
+"UI-009","Chiều cao popup và cuộn","Cần Chrome thật","Chrome thật","Hoạt động đúng","Môi trường không có Chrome/Chromium, Chrome thật chưa thử bản 1.0.3","BLOCKED","tests/qa-346.js","","Mock cũ không được tính là runtime"
+"UI-010","Dark mode","Cần Chrome thật","Chrome thật","Hoạt động đúng","Môi trường không có Chrome/Chromium, Chrome thật chưa thử bản 1.0.3","BLOCKED","tests/qa-346.js","","Mock cũ không được tính là runtime"
+"CTX-001","Menu Giải mã xuất hiện khi tô đen","Cần Chrome thật","Chrome thật","Hoạt động đúng","Môi trường không có Chrome/Chromium","BLOCKED","tests/qa-346.js","",""
+"CTX-002","Tự nhận diện từ chuột phải","Cần Chrome thật","Chrome thật","Hoạt động đúng","Môi trường không có Chrome/Chromium","BLOCKED","tests/qa-346.js","",""
+"CTX-003","Không chọn văn bản","Cần Chrome thật","Chrome thật","Hoạt động đúng","Môi trường không có Chrome/Chromium","BLOCKED","tests/qa-346.js","",""
+"CTX-004","Văn bản nhiều dòng","Cần Chrome thật","Chrome thật","Hoạt động đúng","Môi trường không có Chrome/Chromium","BLOCKED","tests/qa-346.js","",""
+"CTX-005","Văn bản dài","Cần Chrome thật","Chrome thật","Hoạt động đúng","Môi trường không có Chrome/Chromium","BLOCKED","tests/qa-346.js","",""
+"CTX-006","Trang động","Cần Chrome thật","Chrome thật","Hoạt động đúng","Môi trường không có Chrome/Chromium","BLOCKED","tests/qa-346.js","",""
+"CTX-007","Service worker khởi động lại","Cần Chrome thật","Chrome thật","Hoạt động đúng","Môi trường không có Chrome/Chromium","BLOCKED","tests/qa-346.js","",""
+"CTX-008","Menu sau khi Chrome khởi động lại","Cần Chrome thật","Chrome thật","Hoạt động đúng","Môi trường không có Chrome/Chromium","BLOCKED","tests/qa-346.js","",""
+"CTX-009","Console errors","Cần Chrome thật","Chrome thật","Hoạt động đúng","Môi trường không có Chrome/Chromium","BLOCKED","tests/qa-346.js","",""
+"PER-001","base64 mã hóa 1024","Node v24.22.1, codec.js của sản phẩm","1024 byte ASCII","Hoàn thành, ghi thời gian","0.1 ms; heap Δ 0.0 MB; ra 1368 ký tự","PASS","tests/qa-346.js","","Node; ca vượt giới hạn 1.0.3 bị chặn rõ ràng là đạt thiết kế, không phải độ phản hồi popup Chrome"
+"PER-002","hex mã hóa 1024","Node v24.22.1, codec.js của sản phẩm","1024 byte ASCII","Hoàn thành, ghi thời gian","0.1 ms; heap Δ 0.1 MB; ra 2048 ký tự","PASS","tests/qa-346.js","","Node; ca vượt giới hạn 1.0.3 bị chặn rõ ràng là đạt thiết kế, không phải độ phản hồi popup Chrome"
+"PER-003","binary mã hóa 1024","Node v24.22.1, codec.js của sản phẩm","1024 byte ASCII","Hoàn thành, ghi thời gian","0.2 ms; heap Δ 0.1 MB; ra 9215 ký tự","PASS","tests/qa-346.js","","Node; ca vượt giới hạn 1.0.3 bị chặn rõ ràng là đạt thiết kế, không phải độ phản hồi popup Chrome"
+"PER-004","base32 mã hóa 1024","Node v24.22.1, codec.js của sản phẩm","1024 byte ASCII","Hoàn thành, ghi thời gian","0.1 ms; heap Δ 0.1 MB; ra 1640 ký tự","PASS","tests/qa-346.js","","Node; ca vượt giới hạn 1.0.3 bị chặn rõ ràng là đạt thiết kế, không phải độ phản hồi popup Chrome"
+"PER-005","unicode mã hóa 1024","Node v24.22.1, codec.js của sản phẩm","1024 byte ASCII","Hoàn thành, ghi thời gian","0.1 ms; heap Δ 0.7 MB; ra 6144 ký tự","PASS","tests/qa-346.js","","Node; ca vượt giới hạn 1.0.3 bị chặn rõ ràng là đạt thiết kế, không phải độ phản hồi popup Chrome"
+"PER-006","html mã hóa 1024","Node v24.22.1, codec.js của sản phẩm","1024 byte ASCII","Hoàn thành, ghi thời gian","0.1 ms; heap Δ -0.6 MB; ra 1024 ký tự","PASS","tests/qa-346.js","","Node; ca vượt giới hạn 1.0.3 bị chặn rõ ràng là đạt thiết kế, không phải độ phản hồi popup Chrome"
+"PER-007","SHA-256 1024","Node v24.22.1, codec.js của sản phẩm","1024 byte ASCII","Hoàn thành, ghi thời gian","0.2 ms; heap Δ 0.0 MB; ra 64 ký tự","PASS","tests/qa-346.js","","Node; ca vượt giới hạn 1.0.3 bị chặn rõ ràng là đạt thiết kế, không phải độ phản hồi popup Chrome"
+"PER-008","MD5 tự cài 1024","Node v24.22.1, codec.js của sản phẩm","1024 byte ASCII","Hoàn thành, ghi thời gian","0.1 ms; heap Δ 0.0 MB; ra 32 ký tự","PASS","tests/qa-346.js","","Node; ca vượt giới hạn 1.0.3 bị chặn rõ ràng là đạt thiết kế, không phải độ phản hồi popup Chrome"
+"PER-009","base64 mã hóa 102400","Node v24.22.1, codec.js của sản phẩm","102400 byte ASCII","Hoàn thành, ghi thời gian","3.2 ms; heap Δ 1.1 MB; ra 136536 ký tự","PASS","tests/qa-346.js","","Node; ca vượt giới hạn 1.0.3 bị chặn rõ ràng là đạt thiết kế, không phải độ phản hồi popup Chrome"
+"PER-010","hex mã hóa 102400","Node v24.22.1, codec.js của sản phẩm","102400 byte ASCII","Hoàn thành, ghi thời gian","21.8 ms; heap Δ 5.2 MB; ra 204800 ký tự","PASS","tests/qa-346.js","","Node; ca vượt giới hạn 1.0.3 bị chặn rõ ràng là đạt thiết kế, không phải độ phản hồi popup Chrome"
+"PER-011","binary mã hóa 102400","Node v24.22.1, codec.js của sản phẩm","102400 byte ASCII","Hoàn thành, ghi thời gian","29.7 ms; heap Δ 6.4 MB; ra 921599 ký tự","PASS","tests/qa-346.js","","Node; ca vượt giới hạn 1.0.3 bị chặn rõ ràng là đạt thiết kế, không phải độ phản hồi popup Chrome"
+"PER-012","base32 mã hóa 102400","Node v24.22.1, codec.js của sản phẩm","102400 byte ASCII","Hoàn thành, ghi thời gian","25.2 ms; heap Δ -7.5 MB; ra 163840 ký tự","PASS","tests/qa-346.js","","Node; ca vượt giới hạn 1.0.3 bị chặn rõ ràng là đạt thiết kế, không phải độ phản hồi popup Chrome"
+"PER-013","unicode mã hóa 102400","Node v24.22.1, codec.js của sản phẩm","102400 byte ASCII","Hoàn thành, ghi thời gian","19.6 ms; heap Δ 14.1 MB; ra 614400 ký tự","PASS","tests/qa-346.js","","Node; ca vượt giới hạn 1.0.3 bị chặn rõ ràng là đạt thiết kế, không phải độ phản hồi popup Chrome"
+"PER-014","html mã hóa 102400","Node v24.22.1, codec.js của sản phẩm","102400 byte ASCII","Hoàn thành, ghi thời gian","7.8 ms; heap Δ 1.9 MB; ra 102400 ký tự","PASS","tests/qa-346.js","","Node; ca vượt giới hạn 1.0.3 bị chặn rõ ràng là đạt thiết kế, không phải độ phản hồi popup Chrome"
+"PER-015","SHA-256 102400","Node v24.22.1, codec.js của sản phẩm","102400 byte ASCII","Hoàn thành, ghi thời gian","2.5 ms; heap Δ 0.0 MB; ra 64 ký tự","PASS","tests/qa-346.js","","Node; ca vượt giới hạn 1.0.3 bị chặn rõ ràng là đạt thiết kế, không phải độ phản hồi popup Chrome"
+"PER-016","MD5 tự cài 102400","Node v24.22.1, codec.js của sản phẩm","102400 byte ASCII","Hoàn thành, ghi thời gian","9.2 ms; heap Δ 1.5 MB; ra 32 ký tự","PASS","tests/qa-346.js","","Node; ca vượt giới hạn 1.0.3 bị chặn rõ ràng là đạt thiết kế, không phải độ phản hồi popup Chrome"
+"PER-017","base64 mã hóa 1048576","Node v24.22.1, codec.js của sản phẩm","1048576 byte ASCII","Hoàn thành, ghi thời gian","37.3 ms; heap Δ -15.2 MB; ra 1398104 ký tự","PASS","tests/qa-346.js","","Node; ca vượt giới hạn 1.0.3 bị chặn rõ ràng là đạt thiết kế, không phải độ phản hồi popup Chrome"
+"PER-018","hex mã hóa 1048576","Node v24.22.1, codec.js của sản phẩm","1048576 byte ASCII","Hoàn thành, ghi thời gian","246.5 ms; heap Δ 82.0 MB; ra 2097152 ký tự","PASS","tests/qa-346.js","","Node; ca vượt giới hạn 1.0.3 bị chặn rõ ràng là đạt thiết kế, không phải độ phản hồi popup Chrome"
+"PER-019","binary mã hóa 1048576","Node v24.22.1, codec.js của sản phẩm","1048576 byte ASCII","Hoàn thành, ghi thời gian","0.5 ms; heap Δ 0.0 MB; ra 111 ký tự","PASS","tests/qa-346.js","","Node; ca vượt giới hạn 1.0.3 bị chặn rõ ràng là đạt thiết kế, không phải độ phản hồi popup Chrome"
+"PER-020","base32 mã hóa 1048576","Node v24.22.1, codec.js của sản phẩm","1048576 byte ASCII","Hoàn thành, ghi thời gian","263.3 ms; heap Δ -35.6 MB; ra 1677728 ký tự","PASS","tests/qa-346.js","","Node; ca vượt giới hạn 1.0.3 bị chặn rõ ràng là đạt thiết kế, không phải độ phản hồi popup Chrome"
+"PER-021","unicode mã hóa 1048576","Node v24.22.1, codec.js của sản phẩm","1048576 byte ASCII","Hoàn thành, ghi thời gian","0.5 ms; heap Δ 0.0 MB; ra 110 ký tự","PASS","tests/qa-346.js","","Node; ca vượt giới hạn 1.0.3 bị chặn rõ ràng là đạt thiết kế, không phải độ phản hồi popup Chrome"
+"PER-022","html mã hóa 1048576","Node v24.22.1, codec.js của sản phẩm","1048576 byte ASCII","Hoàn thành, ghi thời gian","72.5 ms; heap Δ 17.3 MB; ra 1048576 ký tự","PASS","tests/qa-346.js","","Node; ca vượt giới hạn 1.0.3 bị chặn rõ ràng là đạt thiết kế, không phải độ phản hồi popup Chrome"
+"PER-023","SHA-256 1048576","Node v24.22.1, codec.js của sản phẩm","1048576 byte ASCII","Hoàn thành, ghi thời gian","20.7 ms; heap Δ 0.0 MB; ra 64 ký tự","PASS","tests/qa-346.js","","Node; ca vượt giới hạn 1.0.3 bị chặn rõ ràng là đạt thiết kế, không phải độ phản hồi popup Chrome"
+"PER-024","MD5 tự cài 1048576","Node v24.22.1, codec.js của sản phẩm","1048576 byte ASCII","Hoàn thành, ghi thời gian","76.6 ms; heap Δ 15.4 MB; ra 32 ký tự","PASS","tests/qa-346.js","","Node; ca vượt giới hạn 1.0.3 bị chặn rõ ràng là đạt thiết kế, không phải độ phản hồi popup Chrome"
+"PER-025","Base64 mã hóa 5 MB","Node v24.22.1, codec.js của sản phẩm","5242880 byte ASCII","Hoàn thành, ghi thời gian","0.5 ms; heap Δ 0.0 MB; ra 111 ký tự","PASS","tests/qa-346.js","","Node; ca vượt giới hạn 1.0.3 bị chặn rõ ràng là đạt thiết kế, không phải độ phản hồi popup Chrome"
+"PER-026","SHA-256 5 MB","Node v24.22.1, codec.js của sản phẩm","5242880 byte ASCII","Hoàn thành, ghi thời gian","118.8 ms; heap Δ 5.0 MB; ra 64 ký tự","PASS","tests/qa-346.js","","Node; ca vượt giới hạn 1.0.3 bị chặn rõ ràng là đạt thiết kế, không phải độ phản hồi popup Chrome"
+"PER-027","Binary/Unicode 5 MB","Node v24.22.1, codec.js của sản phẩm","5 MB","Bị chặn bởi giới hạn, không treo","Nội dung quá lớn cho Nhị phân: tối đa 262.144 ký tự, bạn đang có 5.242.880 ký tự. Hãy chia nhỏ nội dung. | Nội dung quá lớn cho Unicode: tối đa 524.288 ký tự, bạn đang có 5.242.880 ký tự. Hãy chia nhỏ nội dung.","PASS","tests/qa-346.js","","Kiểm tra độ dài trước khi xử lý"
+"PER-028","200 vòng đổi thuật toán + lỗi xen kẽ","Node v24.22.1, codec.js của sản phẩm","200 input khác nhau","Không trộn kết quả cũ","200/200 đúng","PASS","tests/qa-346.js","","Codec không trạng thái; popup runtime vẫn BLOCKED"

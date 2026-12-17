@@ -5,7 +5,7 @@ const path = require("node:path");
 const vm = require("node:vm");
 const cryptoNode = require("node:crypto");
 
-const root = path.join(__dirname, ".."); // hoi quy 69 ca cua 1.0.2, ky vong sua o cho audit yeu cau: menu 12 loai, phien ban 1.0.3, mock co TTL/html-entities
+const root = path.join(__dirname, ".."); // hoi quy 69 ca cua 1.0.2, ky vong 1.0.20: menu 1 muc Giai ma tu nhan dien, phien ban 1.0.20, mock co TTL/html-entities
 const Codec = require(path.join(root, "codec.js"));
 let passed = 0;
 function ok(name, condition) {
@@ -13,6 +13,37 @@ function ok(name, condition) {
   passed++;
   console.log("PASS", name);
 }
+
+function makeEl(id) {
+  const el = { id, value: id === "type" ? "auto" : id === "compare-type" ? "sha256" : "",
+    hidden: id === "candidates", disabled: false, children: [], handlers: {}, attrs: {},
+    className: "", type: "",
+    classList: { toggle(c, v) { this.error = v; } },
+    addEventListener(e, f) { this.handlers[e] = f; },
+    appendChild(c) { this.children.push(c); return c; },
+    focus() {}, select() { this.selected = true; },
+    setAttribute(k, v) { this.attrs[k] = v; },
+    getAttribute(k) { return this.attrs[k]; },
+    click() { this.clicked = true; if (this.handlers.click) return this.handlers.click(); },
+    remove() { this.removed = true; } };
+  let own = "";
+  Object.defineProperty(el, "textContent", {
+    get() { const parts = this.children.filter((c) => c.className !== "lineno")
+        .map((c) => c.textContent || "");
+        return own + (this.children.some((c) => c.className === "line")
+          ? parts.join("\n") : parts.join("")); },
+    set(v) { own = String(v); if (v === "") this.children = []; } });
+  return el;
+}
+function popupDocument(el, state) {
+  return { getElementById: (id) => el[id], body: makeEl("body"),
+    createElement: () => makeEl(""),
+    createTextNode: (t) => ({ textContent: t }),
+    createRange: () => ({ selectNodeContents() { state.selected = true; } }),
+    execCommand: () => false, addEventListener: (e, f) => { state.docClick = f; } };
+}
+
+
 
 (async () => {
   const text = "Xin chào Việt Nam! <A&B> 123";
@@ -54,7 +85,7 @@ function ok(name, condition) {
     console, TextEncoder, TextDecoder, atob, btoa, crypto,
     chrome: {
       contextMenus: {
-        removeAll(cb) { menus.length = 0; cb(); },
+        async removeAll() { menus.length = 0; },
         create(item) { menus.push(item); },
         onClicked: { addListener(fn) { clicked = fn; } }
       },
@@ -72,40 +103,33 @@ function ok(name, condition) {
   bg.importScripts = (...files) => files.forEach((f) => vm.runInContext(fs.readFileSync(path.join(root, f), "utf8"), bg));
   vm.createContext(bg);
   vm.runInContext(fs.readFileSync(path.join(root, "background.js"), "utf8"), bg);
-  installed();
+  await installed();
   const top = menus.filter((m) => !m.parentId);
-  ok("menu chuot phai chi 1 muc Decode", top.length === 1 && top[0].title === "Giải mã" && top[0].contexts[0] === "selection");
-  ok("menu Decode co 12 loai", menus.filter((m) => m.parentId === "decode").length === 12);
+  ok("menu chuot phai chi 1 muc Decode", top.length === 1 && top[0].title === "Dicot & Encot — Giải mã nhanh" && top[0].contexts[0] === "selection");
+  ok("menu Decode khong submenu", menus.length === 1 && !menus.some((m) => m.parentId));
   const selection = await Codec.convert("base64", "encode", text);
-  await clicked({ menuItemId: "decode:auto", selectionText: selection });
-  ok("to den > Decode > Tu nhan dien", pending.output === text && pending.type === "base64" && windowCreated.type === "popup");
-  await clicked({ menuItemId: "decode:hex", selectionText: await Codec.convert("hex", "encode", text) });
-  ok("to den > Decode > Hex", pending.output === text);
+  await clicked({ menuItemId: "decode", selectionText: selection });
+  ok("to den > Giai ma tu nhan dien Base64", pending.output === text && pending.type === "base64" && pending.input === selection && windowCreated.type === "popup" && /result\.html\?id=/.test(windowCreated.url));
+  await clicked({ menuItemId: "decode", selectionText: await Codec.convert("hex", "encode", text) });
+  ok("to den > Giai ma tu nhan dien Hex", pending.output === text && pending.type === "hex");
 
   // --- Gia lap o nhap va bam moi nut (popup.js) ---
   const html = fs.readFileSync(path.join(root, "popup.html"), "utf8");
   const ids = [...html.matchAll(/id="([^"]+)"/g)].map((m) => m[1]);
-  ok("popup du o nhap/nut", ["type", "input", "output", "encode", "decode", "hash", "copy", "reuse", "clear", "status"].every((id) => ids.includes(id)));
+  ok("popup du o nhap/nut", ["type", "input", "output", "mode-decode", "mode-encode", "copy", "save", "format", "history", "clear", "status"].every((id) => ids.includes(id)));
   const elements = {};
-  for (const id of ids) {
-    elements[id] = {
-      id, value: id === "type" ? "auto" : "", textContent: "", handlers: {},
-      classList: { toggle() {} }, hidden: false, children: [],
-      appendChild(c) { this.children.push(c); },
-      addEventListener(event, fn) { this.handlers[event] = fn; },
-      focus() {}, select() { this.selected = true; }
-    };
-  }
+  for (const id of ids) elements[id] = makeEl(id);
   let clipboard = "";
   const popup = {
     console, TextEncoder, TextDecoder, atob, btoa, crypto,
-    document: { getElementById: (id) => elements[id],
-      createElement: () => ({ handlers: {}, addEventListener(e, f) { this.handlers[e] = f; } }) },
+    URL, Blob, setTimeout,
+    window: { getSelection: () => ({ removeAllRanges() {}, addRange() {} }) },
+    document: popupDocument(elements, {}),
     navigator: { clipboard: { async writeText(v) { clipboard = v; } } },
     location: { search: "?id=test1" },
     URLSearchParams,
     chrome: { storage: { session: {
-      async get(key) { return { [key]: { type: "base64", input: selection, output: text, message: "Đã giải mã.", isError: false, expiresAt: Date.now() + 60000 } }; },
+      async get(key) { if (key === "handoff:current") return {}; return { [key]: { type: "base64", input: selection, output: text, message: "Đã giải mã.", isError: false, expiresAt: Date.now() + 60000 } }; },
       async remove() {}
     } } }
   };
@@ -113,28 +137,29 @@ function ok(name, condition) {
   vm.createContext(popup);
   vm.runInContext(fs.readFileSync(path.join(root, "html-entities.js"), "utf8"), popup);
   vm.runInContext(fs.readFileSync(path.join(root, "codec.js"), "utf8"), popup);
+  vm.runInContext(fs.readFileSync(path.join(root, "pretty.js"), "utf8"), popup);
   vm.runInContext(fs.readFileSync(path.join(root, "popup.js"), "utf8"), popup);
   await new Promise((r) => setImmediate(r));
-  ok("ket qua chuot phai hien vao o nhap/ket qua", elements.input.value === selection && elements.output.value === text);
+  ok("popup bieu tuong day du, khong nap ket qua chuot phai", elements.input.value === "" && elements.output.textContent === "");
 
   elements.type.value = "base64"; elements.input.value = text;
-  await elements.encode.handlers.click();
-  ok("nut Encode", elements.output.value === selection);
-  await elements.reuse.handlers.click();
-  ok("nut Dua ket qua len tren", elements.input.value === selection && elements.output.value === "");
-  await elements.decode.handlers.click();
-  ok("nut Decode", elements.output.value === text);
+  await elements["mode-encode"].handlers.click();
+  ok("nut Encode", elements.output.textContent === selection);
+  /* editor hai chieu: ket qua nam ngay trong vung ma */
+  ok("editor hai chieu ket qua tai cho", elements.input.value === selection && elements.output.textContent === selection);
+  await elements["mode-decode"].handlers.click();
+  ok("nut Decode", elements.output.textContent === text);
   await elements.copy.handlers.click();
   ok("nut Chep ket qua", clipboard === text);
-  elements.type.value = "auto"; elements.input.value = "abc";
-  await elements.hash.handlers.click();
-  ok("nut Hash mac dinh SHA-256", elements.type.value === "sha256" &&
-    elements.output.value === cryptoNode.createHash("sha256").update("abc").digest("hex"));
-  elements.type.value = "md5";
-  await elements.hash.handlers.click();
-  ok("nut Hash MD5", elements.output.value === "900150983cd24fb0d6963f7d28e17f72");
+  elements.type.value = "sha256"; elements.input.value = "abc";
+  await elements.type.handlers.change(); await elements["mode-decode"].handlers.click();
+  ok("Hash qua dropdown SHA-256", elements.type.value === "sha256" &&
+    elements.output.textContent === cryptoNode.createHash("sha256").update("abc").digest("hex"));
+  elements.type.value = "md5"; elements.input.value = "abc";
+  await elements.type.handlers.change(); await elements["mode-decode"].handlers.click();
+  ok("nut Hash MD5", elements.output.textContent === "900150983cd24fb0d6963f7d28e17f72");
   await elements.clear.handlers.click();
-  ok("nut Xoa", elements.input.value === "" && elements.output.value === "");
+  ok("nut Xoa", elements.input.value === "" && elements.output.textContent === "");
 
   const manifest = JSON.parse(fs.readFileSync(path.join(root, "manifest.json"), "utf8"));
   ok("manifest MV3 + contextMenus", manifest.manifest_version === 3 && manifest.permissions.includes("contextMenus") && manifest.background.service_worker === "background.js");
@@ -143,11 +168,11 @@ function ok(name, condition) {
     assert.ok(fs.existsSync(path.join(root, file)), file);
   }
   passed++; console.log("PASS du file manifest tham chieu");
-  const allCode = ["codec.js", "popup.js", "background.js", "popup.html"].map((f) => fs.readFileSync(path.join(root, f), "utf8")).join("\n");
+  const allCode = ["codec.js", "pretty.js", "popup.js", "background.js", "popup.html", "result.js", "result.html"].map((f) => fs.readFileSync(path.join(root, f), "utf8")).join("\n");
   ok("khong gui mang", !/fetch\(|XMLHttpRequest|https?:\/\//.test(allCode));
 
-  ok("nhan tieng Viet", html.includes(">Mã hóa<") && html.includes(">Giải mã<") && !/>Encode<|>Decode</.test(html));
-  ok("ten addon tieng Viet", manifest.name === "Dicot & Encot" && manifest.version === "1.0.3");
+  ok("nhan tieng Viet + bieu tuong Decode/Encode", html.includes('aria-label="Xóa sạch"') && html.includes('aria-label="Lịch sử"') && html.includes('aria-label="Giải mã (Decode)"'));
+  ok("ten addon tieng Viet", manifest.name === "Dicot & Encot" && manifest.version === "1.0.20");
 
   // --- Hoi quy cac loi tu kiem tra 1.0.2 ---
   await assert.rejects(() => Codec.convert("base64", "decode", "=="), /Base64/);
@@ -174,7 +199,7 @@ function ok(name, condition) {
   ok("khoa chuot phai rieng tung lan", pendingKey.startsWith("pending:") &&
     windowCreated.url.includes(encodeURIComponent(pendingKey.slice(8))));
   ok("popup co logo + ten Dicot", html.includes("Dicot &amp; Encot") && html.includes('src="icons/icon128.png"'));
-  ok("popup gon trong 600px (5 dong)", (html.match(/rows="5"/g) || []).length === 2);
+  ok("cua so chinh bong bong dong bo, khong con popup 740x600", fs.readFileSync(path.join(root, "popup.css"), "utf8").includes("border-radius: 22px") && !fs.readFileSync(path.join(root, "popup.css"), "utf8").includes("width: 740px"));
   const icon = fs.readFileSync(path.join(root, "icons/icon128.png"));
   ok("icon logo 128 that", icon.length > 3000 && icon.readUInt32BE(16) === 128 && icon.readUInt32BE(20) === 128);
 

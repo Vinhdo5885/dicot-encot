@@ -6,10 +6,9 @@
       "32": "icons/icon32.png",
       "48": "icons/icon48.png"
     },
-    "default_popup": "popup.html",
     "default_title": "Dicot & Encot"
   },
-  "description": "Tô đen chữ, bấm chuột phải để giải mã. Có ô nhập code để mã hóa, giải mã, tạo hash và so sánh hai nội dung ngay trên máy.",
+  "description": "Tô đen mã, chuột phải bấm Dicot & Encot — Giải mã nhanh để tự nhận diện Base64/XML/JSON/văn bản. Bấm biểu tượng để mở thanh bên mã hóa, giải mã, hash và so sánh ngay trên máy.",
   "icons": {
     "128": "icons/icon128.png",
     "16": "icons/icon16.png",
@@ -18,12 +17,36 @@
   },
   "manifest_version": 3,
   "name": "Dicot & Encot",
-  "version": "1.0.3",
+  "version": "1.0.20",
   "permissions": [
     "contextMenus",
     "storage"
   ],
   "background": {
+    "scripts": [
+      "html-entities.js",
+      "codec.js",
+      "pretty.js",
+      "quick.js",
+      "background.js"
+    ],
     "service_worker": "background.js"
+  },
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "{4a922416-017c-41c8-bb2b-fa75380b65c8}",
+      "strict_min_version": "115.0"
+    }
+  },
+  "sidebar_action": {
+    "default_title": "Dicot & Encot",
+    "default_panel": "popup.html",
+    "default_icon": {
+      "128": "icons/icon128.png",
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png"
+    },
+    "open_at_install": false
   }
 }

@@ -1,5 +1,5 @@
 "use strict";
-/* Bo QA 346 ca cua kiem toan 1.0.2, ap cho 1.0.3. Ky vong chi sua o cho audit yeu cau hanh vi moi (mo ho khong tu doan, gioi han kich thuoc, tinh nang moi); 21 BLOCKED Chrome that giu nguyen. */
+/* Bo QA 346 ca cua kiem toan 1.0.2, ap cho 1.0.20. Ky vong chi sua o cho audit yeu cau hanh vi moi (mo ho khong tu doan, gioi han kich thuoc, tinh nang moi); 21 BLOCKED Chrome that giu nguyen. */
 const fs = require("node:fs");
 const path = require("node:path");
 const crypto = require("node:crypto");
@@ -235,7 +235,7 @@ const ALGOS = ["base64", "url", "html", "unicode", "hex", "binary", "base32", "r
       "Có cảnh báo", okw ? "Có cảnh báo" : "Không", okw ? "PASS" : "FAIL", "Low"); }
 
   /* Bao mat tinh: quet ma nguon that */
-  const files = ["codec.js", "html-entities.js", "popup.js", "background.js", "popup.html", "manifest.json"];
+  const files = ["codec.js", "html-entities.js", "popup.js", "background.js", "popup.html", "manifest.json", "result.html", "result.js", "pretty.js"];
   const source = files.map((f) => [f, fs.readFileSync(path.join(ROOT, f), "utf8")]);
   const all = source.map((x) => x[1]).join("\n");
   const scans = [
@@ -253,12 +253,12 @@ const ALGOS = ["base64", "url", "html", "unicode", "hex", "binary", "base32", "r
       hits.length ? "FAIL" : "PASS", hits.length ? "High" : "",
       "Quét tĩnh đã thực thi; không thay quan sát mạng runtime", "Đọc mã nguồn + regex");
   }
-  add("SEC", "Hiển thị kết quả bằng textarea.value/textContent", "popup.js",
-    "Không dựng DOM từ input", /output\.value/.test(all) && /textContent/.test(all) ? "output.value + textContent" : "khác",
-    /output\.value/.test(all) && /textContent/.test(all) ? "PASS" : "FAIL", "", "XSS runtime vẫn BLOCKED vì không có Chrome", "Đọc mã nguồn");
-  add("SEC", "Lưu trữ nội dung người dùng/JWT", "background.js + popup.js",
+  add("SEC", "Hiển thị kết quả bằng DOM an toàn textContent/createTextNode", "popup.js + result.js",
+    "Không dựng HTML từ input", /createTextNode/.test(all) && /textContent/.test(all) && !/innerHTML/.test(all) ? "textContent + createTextNode, không innerHTML" : "khác",
+    /createTextNode/.test(all) && /textContent/.test(all) && !/innerHTML/.test(all) ? "PASS" : "FAIL", "", "XSS runtime vẫn BLOCKED vì không có Chrome", "Đọc mã nguồn");
+  add("SEC", "Lưu trữ nội dung người dùng/JWT", "background.js + result.js",
     "Không lưu, hoặc lưu tạm có TTL và xóa chắc chắn",
-    /PENDING_TTL_MS/.test(all) && /cleanupPending/.test(all) && /expiresAt/.test(all) ? "TTL 2 phút, dọn khi khởi động, popup từ chối hết hạn (hành vi: tests/run-tests.js)" : "thiếu",
+    /PENDING_TTL_MS/.test(all) && /cleanupPending/.test(all) && /expiresAt/.test(all) ? "TTL 2 phút, dọn khi khởi động, trang kết quả từ chối hết hạn (hành vi: tests/run-tests.js)" : "thiếu",
     /PENDING_TTL_MS/.test(all) ? "PASS" : "FAIL", "Medium", "", "Đọc mã nguồn + mock run-tests");
   { const r = await attempt(() => Codec.convert("binary", "encode", "a".repeat(262145)));
     add("SEC", "Giới hạn kích thước input chống treo", "binary 262.145 ký tự",
@@ -276,15 +276,15 @@ const ALGOS = ["base64", "url", "html", "unicode", "hex", "binary", "base32", "r
 
   /* Manifest / kien truc / license */
   const manifest = JSON.parse(fs.readFileSync(path.join(ROOT, "manifest.json"), "utf8"));
-  add("ARC", "Manifest V3, service worker, action", "manifest.json", "MV3 + background.service_worker + action.default_popup",
-    JSON.stringify([manifest.manifest_version, manifest.background, manifest.action.default_popup]),
-    manifest.manifest_version === 3 && manifest.background.service_worker === "background.js" ? "PASS" : "FAIL", "", "", "Đọc manifest");
+  add("ARC", "Manifest V3, service worker, action", "manifest.json", "MV3 + background.service_worker + action.onClicked mo cua so chinh",
+    JSON.stringify([manifest.manifest_version, manifest.background, manifest.action]),
+    manifest.manifest_version === 3 && manifest.background.service_worker === "background.js" && !manifest.action.default_popup ? "PASS" : "FAIL", "", "", "Đọc manifest");
   add("ARC", "Least privilege", "manifest.json", "Chỉ quyền cần thiết, không host_permissions/content_scripts",
     "permissions=" + manifest.permissions.join(",") + "; host=" + (manifest.host_permissions || "không") +
     "; content_scripts=" + (manifest.content_scripts || "không") + "; web_accessible=" + (manifest.web_accessible_resources || "không"),
     manifest.permissions.length === 2 && !manifest.host_permissions && !manifest.content_scripts ? "PASS" : "FAIL",
     "", "CSP không khai báo riêng, dùng mặc định MV3", "Đọc manifest");
-  add("ARC", "Clipboard: quyền và hành vi", "popup.js navigator.clipboard.writeText",
+  add("ARC", "Clipboard: quyền và hành vi", "popup.js + result.js navigator.clipboard.writeText",
     "Chép được trên Chrome thật", "Không khai báo clipboardWrite; chưa chạy Chrome", "BLOCKED", "",
     "Có đường lui chọn chữ + Cmd/Ctrl+C", "Cần Chrome thật");
   add("ARC", "Dependency bên thứ ba", "toàn bộ thư mục", "Liệt kê đủ",
